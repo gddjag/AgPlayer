@@ -1,7 +1,7 @@
 // Product descriptions are shared by the local preview and the bilingual site.
 window.AG_COPY.zh.edition = {
   demoNav: '实机演示', guideNav: '使用指南', supportNav: '支持作者', navLabel: '主导航', footerLabel: '页脚导航',
-  title1: '听见音乐，', title2: '看见声音。',
+  title1: '听见音乐', title2: '看见声音',
   intro: 'AgPlayer 是一款免费的本地音乐播放器。跟着波形找节拍，整理自己的曲库，也能剪辑音频、分离人声与伴奏，或生成克隆语音。',
   download: '免费下载', watch: '观看实机演示', desktop: 'AgPlayer 桌面版', heroCaption: '专业模式 · 滚动波形',
   heroAlt: 'AgPlayer 中文桌面版专业模式，显示滚动波形、节拍网格和曲库。', enlarge: '放大截图', close: '关闭',
@@ -217,7 +217,7 @@ for (const [language, copy] of Object.entries({
     },
     mobileTitle: '手机音频工具',
     mobileAlt: 'AgPlayer 手机版音乐库、含声音克隆的音频工具中心、横屏编辑与波形播放界面',
-    mobileLast: '打开「音频工具」，选择音频编辑、伴奏分离、格式转换、声音克隆、音频检测或元数据编辑。'
+    mobileLast: '打开「音频工具」，使用音频编辑、伴奏分离等工具。官网 Android 版可导入或录制参考人声，输入文字后离线生成克隆语音。'
   },
   en: {
     toolsLink: 'Explore all 7 audio tools',
@@ -244,7 +244,7 @@ for (const [language, copy] of Object.entries({
     },
     mobileTitle: 'Mobile audio tools',
     mobileAlt: 'AgPlayer mobile library, audio tool center with voice cloning, landscape editor and waveform player',
-    mobileLast: 'Open Audio Tools for editing, separation, conversion, voice cloning, audio analysis or metadata editing.'
+    mobileLast: 'Open Audio Tools for editing and stem separation. On the Android edition from this website, import or record a voice sample and enter text to generate speech offline.'
   }
 })) {
   const product = window.AG_COPY[language];

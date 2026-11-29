@@ -63,7 +63,7 @@ window.AG_COPY = {
       },
       "mobile": {
         "name": "手机版",
-        "description": "PC 版核心功能与音频工具延伸到手机，支持音乐管理、音频编辑、伴奏分离、格式转换和元数据管理。",
+        "description": "PC 版核心功能与音频工具延伸到手机，支持音乐管理、音频编辑、伴奏分离、格式转换和元数据管理。官网 Android 版还支持导入或录制参考人声，在本地生成并试听克隆语音。",
         "imageAlt": "AgPlayer 手机版音乐库、音频工具和多轨编辑界面"
       }
     },
@@ -195,7 +195,7 @@ window.AG_COPY = {
       },
       "editing": {
         "title": "音频编辑",
-        "description": "拖入音频或视频即可载入并提取音轨；多轨波形支持录音、框选、分割与裁剪，还可调整音量、BPM 和升降调，试听后导出。"
+        "description": "拖入音频或视频即可载入并提取音轨；多轨波形支持录音、框选、分割与裁剪，还可调整音量、BPM 和升降调，试听后导出。桌面编辑器的每条音轨均可串联兼容的 VST3 效果插件。"
       },
       "pitch": {
         "title": "升降调",
@@ -467,7 +467,7 @@ window.AG_COPY = {
       },
       "mobile": {
         "name": "Mobile",
-        "description": "Bring core PC features and audio tools to your phone, including library management, audio editing, vocal separation, format conversion, and metadata editing.",
+        "description": "Bring core PC features and audio tools to your phone, including library management, audio editing, vocal separation, format conversion, and metadata editing. The Android edition from this website also supports local voice cloning from an imported or recorded voice sample.",
         "imageAlt": "AgPlayer mobile music library, audio tools, and multitrack editor"
       }
     },
@@ -599,7 +599,7 @@ window.AG_COPY = {
       },
       "editing": {
         "title": "Audio editing",
-        "description": "Add audio or video to load a track or extract its soundtrack. Record and edit across waveform tracks: select, split, and trim, adjust volume, BPM, and pitch, then preview and export."
+        "description": "Add audio or video to load a track or extract its soundtrack. Record and edit across waveform tracks: select, split, and trim, adjust volume, BPM, and pitch, then preview and export. Each track in the desktop editor supports a chain of compatible VST3 effects."
       },
       "pitch": {
         "title": "Pitch adjustment",
