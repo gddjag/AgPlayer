@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="/assets/css/faq.css?v=20261119-guides">
 <script defer src="/assets/js/translations.js?v=20261124-mobile-models"></script>
 <script defer src="/assets/js/edition-copy.js?v=20261119"></script>
-<script defer src="/assets/js/interior-copy.js?v=20261119-guides"></script>
+<script defer src="/assets/js/interior-copy.js?v=20261130-faq"></script>
 <script defer src="/assets/js/i18n.js?v=20261119"></script>
 <script defer src="/assets/js/site.js?v=20261119-reflow"></script>
 <script defer src="/assets/js/downloads.js?v=1.1.6-383f175b8572"></script>
@@ -70,8 +70,12 @@
           <p data-i18n="interior.faqClipA">在桌面版单窗口模式中打开歌曲，在底部的整曲波形上框选需要的范围。把选区拖到桌面，即可得到该片段，也可直接拖到支持接收文件的剪辑软件时间线。</p>
         </details>
         <details class="faq-item">
-          <summary data-i18n="interior.faqEditQ">怎样剪掉片段并制作淡出？</summary>
-          <p data-i18n="interior.faqEditA">在桌面版「音频工具」打开「音频编辑」，点击「导入音频」。将播放头移到剪切点，按 S 分割，再拖动片段边缘裁剪。在音量线上双击添加两个控制点，把后一个向下拖，试听后点「导出音频」。</p>
+          <summary data-i18n="interior.faqEditQ">怎样剪辑片段并制作淡出？</summary>
+          <p data-i18n="interior.faqEditA">先在桌面版「音频编辑」导入音频。将播放头移到剪切点，使用「分割」，再拖动片段边缘裁剪。用音量曲线添加两个控制点，将后一个调低即可淡出。试听后点「导出音频」。</p>
+        </details>
+        <details>
+          <summary data-i18n="interior.faqTrackPluginsQ">怎样给音轨添加 VST3 效果插件？</summary>
+          <p data-i18n="interior.faqTrackPluginsA">在支持 VST3 的桌面音频编辑器中，点音轨上的「效果器」，添加兼容的插件并实时试听。每条音轨可使用独立的插件链，主输出也可单独添加效果器。</p>
         </details>
         <details class="faq-item">
           <summary data-i18n="interior.faqStemsQ">怎样单独导出人声或伴奏？</summary>
@@ -84,9 +88,13 @@
           <summary data-i18n="interior.faqEditionQ">Windows 和 Mac 应该选哪个安装包？</summary>
           <p data-i18n="interior.faqEditionA">Windows 可在「设置 → 系统 → 关于」查看系统类型。Intel 或 AMD 的 64 位电脑选 x64，基于 ARM 的 Windows 电脑选 ARM64。Mac 在苹果菜单的「关于本机」查看芯片，M 系列选 Apple，Intel 处理器选 Intel。</p>
         </details>
+        <details>
+          <summary data-i18n="interior.faqMobileCloningQ">手机版怎样离线克隆语音？</summary>
+          <p data-i18n="interior.faqMobileCloningA">在官网下载 Android APK，打开「音频工具 → 声音克隆」。导入或录制你有权使用的参考人声，输入文字即可在本地生成、试听并导出语音。</p>
+        </details>
         <details class="faq-item">
-          <summary data-i18n="interior.faqModelsQ">需要离线分离，应该选哪个版本？</summary>
-          <p data-i18n="interior.faqModelsA">官网 Windows 和 macOS 可以选「内置伴奏分离模型版本」，安装后即可离线分离。使用常规纯净版时，先在「音频工具」里联网下载所需模型。Android 和原生鸿蒙版已内置模型。</p>
+          <summary data-i18n="interior.faqModelsQ">想离线分离或克隆语音，应该选哪个版本？</summary>
+          <p data-i18n="interior.faqModelsA">官网 Windows 和 macOS 可按下载选项的模型标注选择内置版，纯净版可在音频工具中联网下载所需模型。官网 Android 版内置伴奏分离和声音克隆模型。华为应用市场版本的工具与随包模型以对应设备上的商店版本为准。</p>
         </details>
         <details class="faq-item">
           <summary data-i18n="interior.faqEdgeQ">Edge 提示「通常不会下载」，怎么办？</summary>
