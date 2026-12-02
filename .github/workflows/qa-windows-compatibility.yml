@@ -1,52 +1,38 @@
-name: AgPlayer Windows 11 ARM64 installation and CPU inference
+name: AgPlayer Windows 11 x64 final audio tools verification
 on:
   push:
     branches: ['codex/qa-windows-117']
 permissions:
   contents: write
 jobs:
-  arm64:
-    runs-on: windows-11-arm
-    timeout-minutes: 18
+  x64:
+    runs-on: windows-2025
+    timeout-minutes: 12
     steps:
-      - name: Install and launch the pinned ARM64 package
+      - name: Install verified x64 release and launch each audio tool
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           $ErrorActionPreference = 'Stop'
-          $os = Get-CimInstance Win32_OperatingSystem
-          $os | Select-Object Caption,Version,BuildNumber,OSArchitecture | Format-List
-          if ([Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString() -ne 'Arm64' -or [int]$os.BuildNumber -lt 22000) { throw 'Expected native Windows 11 ARM64' }
-          $work = Join-Path $env:RUNNER_TEMP 'agplayer-release-test'
+          $arch = [Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString()
+          if ($arch -ne 'X64') { throw 'Expected native x64' }
+          Get-CimInstance Win32_OperatingSystem | Select-Object Caption,Version,BuildNumber,OSArchitecture | Format-List
+          $work = Join-Path $env:RUNNER_TEMP 'agplayer-x64-final'
           New-Item -ItemType Directory $work | Out-Null
           Set-Location $work
-          function Fetch-VerifiedAsset($id,$name,$sha) {
-            curl.exe --fail --silent --show-error --location -H "Authorization: Bearer $env:GH_TOKEN" -H 'Accept: application/octet-stream' "https://api.github.com/repos/gddjag/AgPlayer/releases/assets/$id" -o $name
-            if ($LASTEXITCODE -ne 0 -or (Get-FileHash $name).Hash -ne $sha) { throw "Wrong bytes for $name" }
-          }
-          Fetch-VerifiedAsset 822791041 'AgPlayerSetup.exe' 'b4e759b0b5be0e11091f4677a8ba765831f4aad87ac74ca365ec1fc7ecf54d9f'
+          curl.exe --fail --silent --show-error --location -H "Authorization: Bearer $env:GH_TOKEN" -H 'Accept: application/octet-stream' 'https://api.github.com/repos/gddjag/AgPlayer/releases/assets/822791040' -o Setup.exe
+          if ($LASTEXITCODE -ne 0 -or (Get-FileHash Setup.exe).Hash -ne '3abaefba38303dfaf529516015fc35766f843ff065d523ac4e25b96679f57544') { throw 'x64 installer hash mismatch' }
           $dest = Join-Path $work 'Installed'
-          $installer = Start-Process './AgPlayerSetup.exe' -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/SP-',"/DIR=$dest","/LOG=$work/install.log") -Wait -PassThru
-          if ($installer.ExitCode -ne 0) { Get-Content install.log -Tail 30; throw "Installer exit $($installer.ExitCode)" }
+          $setup = Start-Process './Setup.exe' -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/SP-',"/DIR=$dest") -Wait -PassThru
+          if ($setup.ExitCode -ne 0) { throw "Installer exit $($setup.ExitCode)" }
           $app = Join-Path $dest 'AgPlayer.exe'
-          $installedRuntime = Join-Path $dest 'voice-clone/runtimes/audio.cpp/windows-arm64/audiocpp_cli.exe'
-          foreach ($binary in @($app,$installedRuntime)) {
-            $data = [IO.File]::ReadAllBytes($binary)
-            $pe = [BitConverter]::ToInt32($data,0x3c)
-            if ([BitConverter]::ToUInt16($data,$pe+4) -ne 0xaa64) { throw "Wrong PE architecture: $binary" }
+          if ((Get-Item $app).VersionInfo.ProductVersion -notmatch '^1\.1\.7(?:\.0)?$') { throw 'Wrong application version' }
+          foreach ($index in 0..6) {
+            $log = Join-Path $work "tool-$index.log"
+            $shot = Join-Path $work "tool-$index.png"
+            $proc = Start-Process $app -ArgumentList @('--qa-allow-multi-instance','--qa-test-mode','--qa-log',$log,'--qa-tool',"$index",'--qa-screenshot-tools',$shot,'--qa-exit-after-ms','8500') -PassThru
+            if (!$proc.WaitForExit(35000)) { Stop-Process -Id $proc.Id -Force; Get-Content $log -Tail 20; throw "Tool $index timed out" }
+            if ($proc.ExitCode -ne 0 -or !(Test-Path $shot) -or (Get-Item $shot).Length -lt 1024) { Get-Content $log -Tail 20; throw "Tool $index failed ($($proc.ExitCode))" }
+            Write-Host "Launched audio tool $index successfully"
           }
-          $version = (Get-Item $app).VersionInfo.ProductVersion
-          if ($version -notmatch '^1\.1\.7(?:\.0)?$') { throw "Wrong application version: $version" }
-          $appProc = Start-Process $app -ArgumentList @('--qa-test-mode','--qa-log',"$work/player.log",'--qa-exit-after-ms','6500') -PassThru
-          if (!$appProc.WaitForExit(35000) -or $appProc.ExitCode -ne 0 -or !(Test-Path player.log)) { throw 'Installed application failed to launch' }
-          Get-Content player.log -Tail 15
-          Write-Host "Native application installation and startup passed. AgPlayer $version"
-          Fetch-VerifiedAsset 822708755 'cpu-probe.zip' '1d1d00af8209576630e064613703234c19b5dbbef0f5f85f67cd8a6312a1d790'
-          Expand-Archive cpu-probe.zip -DestinationPath probe
-          $probeCli = Join-Path $work 'probe/audio.cpp/windows-arm64/audiocpp_cli.exe'
-          if ((Get-FileHash $probeCli).Hash -ne (Get-FileHash $installedRuntime).Hash) { throw 'CPU probe differs from installed runtime' }
-          $model = Join-Path $work 'moss.gguf'
-          curl.exe -fsSL --retry 2 'https://huggingface.co/audio-cpp/audio.cpp-gguf/resolve/5140b027d3c416e5e3719002f98f09a196e0db6a/MOSS-TTS-Nano-100M-GGUF/moss-tts-nano-100m-bf16.gguf' -o $model
-          if ($LASTEXITCODE -ne 0 -or (Get-FileHash $model).Hash -ne 'ea44b602f3fbd6e18d505c48533035bf2db604e929117abcd05d2d77b8f786c8') { throw 'Model download integrity check failed' }
-          & (Join-Path $work 'probe/Probe-Arm64.ps1') -Model $model -Output (Join-Path $work 'cpu.wav')
