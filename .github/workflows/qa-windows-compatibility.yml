@@ -1,0 +1,18 @@
+name: AgPlayer Windows 11 ARM64 test runner
+on:
+  push:
+    branches: ['codex/qa-windows-117']
+permissions:
+  contents: read
+jobs:
+  arm64:
+    runs-on: windows-11-arm
+    timeout-minutes: 6
+    steps:
+      - name: Check Windows and processor architecture
+        shell: pwsh
+        run: |
+          $os = Get-CimInstance Win32_OperatingSystem
+          $os | Select-Object Caption,Version,BuildNumber,OSArchitecture | Format-List
+          $arch = [Runtime.InteropServices.RuntimeInformation]::OSArchitecture
+          if ($arch -ne 'Arm64' -or [int]$os.BuildNumber -lt 22000) { throw "Expected native Windows 11 ARM64" }
