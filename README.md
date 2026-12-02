@@ -39,7 +39,7 @@ AgPlayer 是一款以轻量、简洁为设计方向的本地音频播放器，�
 
 ### 桌面音频编辑
 
-![AgPlayer Windows 多轨音频编辑器与 VST3 效果器](${asset})
+![AgPlayer Windows 多轨音频编辑器与 VST3 效果器](https://www.agplayer.com/assets/media/live-tool-editing-windows-20261202.png)
 
 ### 手机版
 
