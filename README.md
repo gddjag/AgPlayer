@@ -37,11 +37,15 @@ AgPlayer 是一款以轻量、简洁为设计方向的本地音频播放器，�
 
 ![AgPlayer 单窗口：音乐列表、标签面板与底部整曲波形](assets/images/player-single.png?v=20261123-current)
 
+### 桌面音频编辑
+
+![AgPlayer Windows 多轨音频编辑器与 VST3 效果器](${asset})
+
 ### 手机版
 
 PC 版核心功能与音频工具延伸到手机，支持音乐管理、音频编辑、伴奏分离、声音克隆、格式转换和元数据管理。
 
-![AgPlayer 手机版：音乐库、音频工具、多轨编辑和波形播放界面](assets/images/player-mobile.png?v=20261123-current)
+![AgPlayer 手机版：音乐库、音频工具、多轨编辑和波形播放界面](assets/images/player-mobile-20261130.webp)
 
 ## 七项音频工具
 
