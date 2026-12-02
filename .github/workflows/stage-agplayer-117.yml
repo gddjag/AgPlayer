@@ -1,0 +1,67 @@
+name: Verify and stage AgPlayer 1.1.7 downloads
+on:
+  push:
+    branches: ['codex/stage-release-117']
+permissions:
+  contents: write
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      AWS_REQUEST_CHECKSUM_CALCULATION: WHEN_REQUIRED
+      AWS_RESPONSE_CHECKSUM_VALIDATION: WHEN_REQUIRED
+      AWS_EC2_METADATA_DISABLED: 'true'
+    steps:
+      - name: Stage pinned draft attachments and read back every object
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, subprocess, tempfile
+          data=json.loads(r'''{"assets":[{"name":"AgPlayer-Setup-1.1.7-x64.exe","mirror":"AgPlayer-Setup-1.1.7-x64.exe","sha256":"3abaefba38303dfaf529516015fc35766f843ff065d523ac4e25b96679f57544","size":85708569},{"name":"AgPlayer-Setup-1.1.7-arm64.exe","mirror":"AgPlayer-Setup-1.1.7-arm64.exe","sha256":"b4e759b0b5be0e11091f4677a8ba765831f4aad87ac74ca365ec1fc7ecf54d9f","size":59195127},{"name":"AgPlayer-1.1.7-macOS-universal.dmg","mirror":"AgPlayer-1.1.7-macOS-universal.dmg","sha256":"efdb217f2b5f822b9e85883ce34d100038ba6402960b37dff2cf659c6a6dd37d","size":122314650},{"name":"AgPlayer-1.1.7-arm64-release.apk","mirror":"AgPlayer-1.1.7-arm64-release.apk","sha256":"414fa5777f174719e7181e94749bdd40cbc0d26628c7b1b317397ebebea81a7d","size":244594898},{"name":"AgPlayer-Setup-1.1.7-x64-arm64（内置伴奏分离模型版本）.exe","mirror":"AgPlayer-Setup-1.1.7-x64-arm64-bundled-models.exe","sha256":"75bd23aecd6eb2fe0f5d3a6035785e8612f1b80e096a03654778c162a8779103","size":362298234},{"name":"AgPlayer-1.1.7-macOS-arm64.dmg","mirror":"AgPlayer-1.1.7-macOS-arm64.dmg","sha256":"5987b4e03d4b11ee1636c18c98f23154abac7405f7699885281bc454d5d2c644","size":60237736},{"name":"AgPlayer-1.1.7-macOS-x86_64.dmg","mirror":"AgPlayer-1.1.7-macOS-x86_64.dmg","sha256":"6a4f3552e437390460f4d94e63b3ad0d4783c3a594cd51f310d6664b6ad338d5","size":67173328},{"name":"AgPlayer-1.1.7-macOS-universal（内置伴奏分离模型版本）.dmg","mirror":"AgPlayer-1.1.7-macOS-universal-bundled-models.dmg","sha256":"f3e292e516d99881cf9c327898b82798beba02ab22416a792fffa27d0909e37f","size":461122582},{"name":"AgPlayer-audio-cpp-04a37f2e80ff-cpu13-macos-arm64.tar.gz","mirror":"AgPlayer-audio-cpp-04a37f2e80ff-cpu13-macos-arm64.tar.gz","sha256":"52f54a1dbd2ac027e99163dda661baa6a46e5801a624fd73029c88b5eb8eb274","size":15642947},{"name":"AgPlayer-audio-cpp-04a37f2e80ff-cpu13-macos-x64.tar.gz","mirror":"AgPlayer-audio-cpp-04a37f2e80ff-cpu13-macos-x64.tar.gz","sha256":"33ff1e52890c4815a288ce8ea35bc344f4cf67a855575a8a7ff3421adaf4122d","size":17600287},{"name":"AgPlayer-voxcpm-cpp-e5b89534e379-macos-x64.tar.gz","mirror":"AgPlayer-voxcpm-cpp-e5b89534e379-macos-x64.tar.gz","sha256":"da0811a7e880108b531d34e879f2591caa0e5556ebc4b55af005521e5781ef37","size":1217539},{"name":"AgPlayer-voxcpm-cpp-e5b89534e379-metal-macos-arm64.tar.gz","mirror":"AgPlayer-voxcpm-cpp-e5b89534e379-metal-macos-arm64.tar.gz","sha256":"a36c671640d602fced5a2150902e18d6bfdfa9141bda24f191cb994c9680af5f","size":1208807}],"variants":{"schemaVersion":1,"kind":"desktop-download-variants","version":"1.1.7","tag":"v1.1.7","files":[{"id":"windows-models","architectures":["x64","arm64"],"bundledModels":true,"sourceCommit":"2494ae7a388210addb1919224347e8a136c1fa0c","name":"AgPlayer-Setup-1.1.7-x64-arm64（内置伴奏分离模型版本）.exe","size":362298234,"sha256":"75bd23aecd6eb2fe0f5d3a6035785e8612f1b80e096a03654778c162a8779103","githubUrl":"https://github.com/gddjag/AgPlayer/releases/download/v1.1.7/AgPlayer-Setup-1.1.7-x64-arm64-bundled-models.exe","r2Url":"https://download.agplayer.com/releases/v1.1.7/AgPlayer-Setup-1.1.7-x64-arm64%EF%BC%88%E5%86%85%E7%BD%AE%E4%BC%B4%E5%A5%8F%E5%88%86%E7%A6%BB%E6%A8%A1%E5%9E%8B%E7%89%88%E6%9C%AC%EF%BC%89.exe"},{"id":"macos-arm64","architectures":["arm64"],"bundledModels":false,"sourceCommit":"2494ae7a388210addb1919224347e8a136c1fa0c","name":"AgPlayer-1.1.7-macOS-arm64.dmg","size":60237736,"sha256":"5987b4e03d4b11ee1636c18c98f23154abac7405f7699885281bc454d5d2c644","githubUrl":"https://github.com/gddjag/AgPlayer/releases/download/v1.1.7/AgPlayer-1.1.7-macOS-arm64.dmg","r2Url":"https://download.agplayer.com/releases/v1.1.7/AgPlayer-1.1.7-macOS-arm64.dmg"},{"id":"macos-x86_64","architectures":["x86_64"],"bundledModels":false,"sourceCommit":"2494ae7a388210addb1919224347e8a136c1fa0c","name":"AgPlayer-1.1.7-macOS-x86_64.dmg","size":67173328,"sha256":"6a4f3552e437390460f4d94e63b3ad0d4783c3a594cd51f310d6664b6ad338d5","githubUrl":"https://github.com/gddjag/AgPlayer/releases/download/v1.1.7/AgPlayer-1.1.7-macOS-x86_64.dmg","r2Url":"https://download.agplayer.com/releases/v1.1.7/AgPlayer-1.1.7-macOS-x86_64.dmg"},{"id":"macos-models","architectures":["arm64","x86_64"],"bundledModels":true,"sourceCommit":"2494ae7a388210addb1919224347e8a136c1fa0c","name":"AgPlayer-1.1.7-macOS-universal（内置伴奏分离模型版本）.dmg","size":461122582,"sha256":"f3e292e516d99881cf9c327898b82798beba02ab22416a792fffa27d0909e37f","githubUrl":"https://github.com/gddjag/AgPlayer/releases/download/v1.1.7/AgPlayer-1.1.7-macOS-universal-bundled-models.dmg","r2Url":"https://download.agplayer.com/releases/v1.1.7/AgPlayer-1.1.7-macOS-universal%EF%BC%88%E5%86%85%E7%BD%AE%E4%BC%B4%E5%A5%8F%E5%88%86%E7%A6%BB%E6%A8%A1%E5%9E%8B%E7%89%88%E6%9C%AC%EF%BC%89.dmg"}]},"sourceCommit":"2494ae7a388210addb1919224347e8a136c1fa0c"}''')
+          assert os.environ['GITHUB_REPOSITORY']=='gddjag/AgPlayer'
+          endpoint='https://50fb972f4425789ab744ba4c6614221e.r2.cloudflarestorage.com'
+          bucket='agplayer-releases'; prefix='releases/v1.1.7/'
+          def aws(*args, **kwargs):
+              return subprocess.run(['aws','--endpoint-url',endpoint,*args],check=True,**kwargs)
+          release=json.loads(subprocess.check_output(['gh','api','/repos/gddjag/AgPlayer/releases/466486405']))
+          assert release['draft'] and release['tag_name']=='v1.1.7'
+          remote={a['name']:a for a in release['assets']}
+          assert set(remote)=={a['mirror'] for a in data['assets']}
+          def check(path,item):
+              with path.open('rb') as f: h=hashlib.file_digest(f,'sha256').hexdigest()
+              assert path.stat().st_size==item['size'] and h==item['sha256'],item['name']
+          with tempfile.TemporaryDirectory() as tmp:
+              path=pathlib.Path(tmp)/'verify.bin'
+              for item in data['assets']:
+                  name=item['name']; asset=remote[item['mirror']]
+                  assert '/' not in name and asset['state']=='uploaded' and asset['size']==item['size'] and asset['digest']=='sha256:'+item['sha256'],name
+                  with path.open('wb') as f:
+                      subprocess.run(['gh','api','-H','Accept: application/octet-stream','/repos/gddjag/AgPlayer/releases/assets/'+str(asset['id'])],stdout=f,check=True)
+                  check(path,item)
+                  key=prefix+name; url='s3://'+bucket+'/'+key
+                  probe=subprocess.run(['aws','--endpoint-url',endpoint,'s3api','head-object','--bucket',bucket,'--key',key],text=True,capture_output=True)
+                  if probe.returncode:
+                      assert '(404)' in probe.stderr or 'Not Found' in probe.stderr,probe.stderr
+                      content_type='application/octet-stream'
+                      if name.endswith('.apk'): content_type='application/vnd.android.package-archive'
+                      if name.endswith('.dmg'): content_type='application/x-apple-diskimage'
+                      if name.endswith('.tar.gz'): content_type='application/gzip'
+                      aws('s3','cp',str(path),url,'--only-show-errors','--content-type',content_type,
+                          '--metadata','sha256='+item['sha256']+',sourcecommit='+data['sourceCommit'])
+                  path.unlink()
+                  aws('s3','cp',url,str(path),'--only-show-errors')
+                  check(path,item)
+                  print('Verified stage:',key,item['sha256'],flush=True)
+              for file, val, content_type in (
+                  ('desktop-variants.json',json.dumps(data['variants'],ensure_ascii=False,indent=2)+'\n','application/json; charset=utf-8'),
+                  ('DESKTOP-VARIANTS-SHA256SUMS',''.join(a['sha256']+'  '+a['name']+'\n' for a in data['variants']['files']),'text/plain; charset=utf-8')):
+                  raw=val.encode(); path.write_bytes(raw)
+                  url='s3://'+bucket+'/'+prefix+file
+                  aws('s3','cp',str(path),url,'--only-show-errors','--content-type',content_type,'--cache-control','no-cache')
+                  assert raw==aws('s3','cp',url,'-','--only-show-errors',stdout=subprocess.PIPE).stdout
+          PY
