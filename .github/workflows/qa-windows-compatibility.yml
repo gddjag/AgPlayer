@@ -25,7 +25,7 @@ jobs:
             curl.exe --fail --silent --show-error --location -H "Authorization: Bearer $env:GH_TOKEN" -H 'Accept: application/octet-stream' "https://api.github.com/repos/gddjag/AgPlayer/releases/assets/$id" -o $name
             if ($LASTEXITCODE -ne 0 -or (Get-FileHash $name).Hash -ne $sha) { throw "Wrong bytes for $name" }
           }
-          Fetch-VerifiedAsset 822677895 'AgPlayerSetup.exe' 'bee05c1865ce2e3a1f3f765e6c880813ece378761211fb8df263896903a5d72c'
+          Fetch-VerifiedAsset 822791041 'AgPlayerSetup.exe' 'b4e759b0b5be0e11091f4677a8ba765831f4aad87ac74ca365ec1fc7ecf54d9f'
           $dest = Join-Path $work 'Installed'
           $installer = Start-Process './AgPlayerSetup.exe' -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/SP-',"/DIR=$dest","/LOG=$work/install.log") -Wait -PassThru
           if ($installer.ExitCode -ne 0) { Get-Content install.log -Tail 30; throw "Installer exit $($installer.ExitCode)" }
