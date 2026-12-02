@@ -1,40 +1,37 @@
 {
   "schemaVersion": 1,
-  "version": "1.1.6",
-  "tag": "v1.1.6",
-  "publishedAt": "2026-11-24T12:53:49Z",
-  "releaseNotesUrl": "https://github.com/gddjag/AgPlayer/releases/tag/v1.1.6",
+  "version": "1.1.7",
+  "tag": "v1.1.7",
+  "publishedAt": "2026-12-02T15:33:04Z",
+  "releaseNotesUrl": "https://github.com/gddjag/AgPlayer/releases/tag/v1.1.7",
   "files": [
     {
-      "name": "AgPlayer-1.1.6-arm64-release.apk",
-      "size": 498145434,
-      "sha256": "158c0ca43043b46efe74b7b1f573ad49baefb9038088cdd7981c2a3ab9f086ef",
-      "githubUrl": "https://github.com/gddjag/AgPlayer/releases/download/v1.1.6/AgPlayer-1.1.6-arm64-release.apk",
-      "r2Url": "https://download.agplayer.com/releases/v1.1.6/AgPlayer-1.1.6-arm64-release.apk"
+      "name": "AgPlayer-1.1.7-arm64-release.apk",
+      "size": 244594898,
+      "sha256": "414fa5777f174719e7181e94749bdd40cbc0d26628c7b1b317397ebebea81a7d",
+      "githubUrl": "https://github.com/gddjag/AgPlayer/releases/download/v1.1.7/AgPlayer-1.1.7-arm64-release.apk",
+      "r2Url": "https://download.agplayer.com/releases/v1.1.7/AgPlayer-1.1.7-arm64-release.apk"
     },
     {
-      "name": "AgPlayer-1.1.6-macOS-universal.dmg",
-      "size": 118626434,
-      "sha256": "4df6a65292b6c99d451a187911c76e7310f75a1c552cc3b8891e43212c2e46be",
-      "githubUrl": "https://github.com/gddjag/AgPlayer/releases/download/v1.1.6/AgPlayer-1.1.6-macOS-universal.dmg?revision=20261124",
-      "r2Url": "https://download.agplayer.com/releases/v1.1.6/AgPlayer-1.1.6-macOS-universal.dmg?revision=20261124",
-      "revision": "20261124"
+      "name": "AgPlayer-1.1.7-macOS-universal.dmg",
+      "size": 122314650,
+      "sha256": "efdb217f2b5f822b9e85883ce34d100038ba6402960b37dff2cf659c6a6dd37d",
+      "githubUrl": "https://github.com/gddjag/AgPlayer/releases/download/v1.1.7/AgPlayer-1.1.7-macOS-universal.dmg",
+      "r2Url": "https://download.agplayer.com/releases/v1.1.7/AgPlayer-1.1.7-macOS-universal.dmg"
     },
     {
-      "name": "AgPlayer-Setup-1.1.6-arm64.exe",
-      "size": 34605914,
-      "sha256": "e3e89b0afbaeef0f2a5eee0f652384dccfc4f9b3a89ca5c6b0eff96cfc7262bb",
-      "githubUrl": "https://github.com/gddjag/AgPlayer/releases/download/v1.1.6/AgPlayer-Setup-1.1.6-arm64.exe?revision=20261124",
-      "r2Url": "https://download.agplayer.com/releases/v1.1.6/AgPlayer-Setup-1.1.6-arm64.exe?revision=20261124",
-      "revision": "20261124"
+      "name": "AgPlayer-Setup-1.1.7-arm64.exe",
+      "size": 59195127,
+      "sha256": "b4e759b0b5be0e11091f4677a8ba765831f4aad87ac74ca365ec1fc7ecf54d9f",
+      "githubUrl": "https://github.com/gddjag/AgPlayer/releases/download/v1.1.7/AgPlayer-Setup-1.1.7-arm64.exe",
+      "r2Url": "https://download.agplayer.com/releases/v1.1.7/AgPlayer-Setup-1.1.7-arm64.exe"
     },
     {
-      "name": "AgPlayer-Setup-1.1.6-x64.exe",
-      "size": 40624182,
-      "sha256": "ba3c5df4027e44570f5350fa76a5e05a0f587e98f3f859c7fd41b25d0384d37f",
-      "githubUrl": "https://github.com/gddjag/AgPlayer/releases/download/v1.1.6/AgPlayer-Setup-1.1.6-x64.exe?revision=20261124",
-      "r2Url": "https://download.agplayer.com/releases/v1.1.6/AgPlayer-Setup-1.1.6-x64.exe?revision=20261124",
-      "revision": "20261124"
+      "name": "AgPlayer-Setup-1.1.7-x64.exe",
+      "size": 85708569,
+      "sha256": "3abaefba38303dfaf529516015fc35766f843ff065d523ac4e25b96679f57544",
+      "githubUrl": "https://github.com/gddjag/AgPlayer/releases/download/v1.1.7/AgPlayer-Setup-1.1.7-x64.exe",
+      "r2Url": "https://download.agplayer.com/releases/v1.1.7/AgPlayer-Setup-1.1.7-x64.exe"
     }
   ]
 }

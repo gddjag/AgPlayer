@@ -23,7 +23,7 @@ test('same-origin published manifest matches all four exact fallback installers'
   const build = await readFile(new URL('scripts/build-site.mjs', root), 'utf8');
   assert.match(source, /const manifestUrl = '\/updates\/latest\.json'/);
   assert.match(build, /'updates'/);
-  assert.equal(manifest.version, '1.1.6');
+  assert.equal(manifest.version, '1.1.7');
   const html = await readFile(new URL('download.html', root), 'utf8');
   const scriptRevision = createHash('sha256').update(source).digest('hex').slice(0, 12);
   assert.ok(html.includes(`assets/js/downloads.js?v=${manifest.version}-${scriptRevision}`));
@@ -60,7 +60,7 @@ test('download cards expose chip/model choices and the requested bilingual model
     }
   }
   assert.equal(context.window.AG_COPY.zh.downloadPage.windows.modelsNote,'常规纯净版不含伴奏分离模型，可在「音频工具」中按需下载。');
-  assert.equal(context.window.AG_COPY.zh.downloadPage.android.modelsNote,'已内置伴奏分离和声音克隆模型。');
+  assert.equal(context.window.AG_COPY.zh.downloadPage.android.modelsNote,'已内置伴奏分离模型。');
   assert.doesNotMatch(html,/downloadPage\.(windows|macos)\.revision/);
 });
 
