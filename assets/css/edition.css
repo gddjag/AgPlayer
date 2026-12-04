@@ -33,6 +33,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
 .header-inner { gap: clamp(10px, 5vw, 88px); min-height: calc(var(--header-height) - 1px); }
 .brand { display: inline-flex; align-items: center; gap: 9px; font-size: 24px; font-weight: 720; letter-spacing: -.065em; text-decoration: none; color: var(--ink); line-height: 1; white-space: nowrap; }
 .brand img { width: 30px; height: 30px; object-fit: contain; }
+.site-header .brand img { filter: brightness(0) invert(1); }
 .main-nav, .footer-inner nav, .header-controls, .languages { display: flex; align-items: center; }
 .main-nav { gap: clamp(18px, 2.8vw, 43px); }
 .main-nav a, .footer-inner nav a { color: #bac1cc; text-decoration: none; font-size: 14px; line-height: 1.5; font-weight: 550; }
