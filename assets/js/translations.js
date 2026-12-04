@@ -63,8 +63,8 @@ window.AG_COPY = {
       },
       "mobile": {
         "name": "手机版",
-        "description": "PC 版核心功能与音频工具延伸到手机，支持音乐管理、音频编辑、伴奏分离、格式转换和元数据管理。官网 Android 版还支持导入或录制参考人声，在本地生成并试听克隆语音。",
-        "imageAlt": "AgPlayer 手机版音乐库、音频工具和多轨编辑界面"
+        "description": "PC 版核心功能与音频工具延伸到手机，支持音乐管理、音频编辑、伴奏分离、格式转换和元数据管理。",
+        "imageAlt": "AgPlayer 手机版横屏多轨音频编辑界面"
       }
     },
     "waveforms": {
@@ -467,7 +467,7 @@ window.AG_COPY = {
       },
       "mobile": {
         "name": "Mobile",
-        "description": "Bring core PC features and audio tools to your phone, including library management, audio editing, vocal separation, format conversion, and metadata editing. The Android edition from this website also supports local voice cloning from an imported or recorded voice sample.",
+        "description": "Bring core PC features and audio tools to your phone, including library management, audio editing, vocal separation, format conversion, and metadata editing.",
         "imageAlt": "AgPlayer mobile music library, audio tools, and multitrack editor"
       }
     },

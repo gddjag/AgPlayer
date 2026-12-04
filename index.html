@@ -14,9 +14,9 @@
 <link rel="stylesheet" href="/assets/css/edition-home.css?v=20261130-editor">
 <link rel="stylesheet" href="/assets/css/decks.css?v=20261123-tools">
 <link rel="stylesheet" href="/assets/css/faq.css?v=20261119-guides">
-<script defer src="/assets/js/translations.js?v=20261130-editor"></script>
-<script defer src="/assets/js/edition-copy.js?v=20261130-editor"></script>
-<script defer src="/assets/js/interior-copy.js?v=20261130-faq"></script>
+<script defer src="/assets/js/translations.js?v=20261204-tools"></script>
+<script defer src="/assets/js/edition-copy.js?v=20261204-tools"></script>
+<script defer src="/assets/js/interior-copy.js?v=20261204-tools"></script>
 <script defer src="/assets/js/listen-copy.js?v=20261119-studio"></script>
 <script defer src="/assets/js/i18n.js?v=20261119-live"></script>
 <script defer src="/assets/js/site.js?v=20261119-reflow"></script>
@@ -58,7 +58,7 @@
     <div class="home-wrap hero-layout">
       <div class="hero-message">
         <h1 id="hero-title"><span data-i18n="edition.title1">听见音乐</span><span data-i18n="edition.title2">看见声音</span></h1>
-        <p data-i18n="edition.intro">AgPlayer 是一款免费的本地音乐播放器。跟着波形找节拍，整理自己的曲库，也能剪辑音频、分离人声与伴奏，或生成克隆语音。</p>
+        <p data-i18n="edition.intro">AgPlayer 是一款免费的本地音乐播放器。跟着波形找节拍，整理自己的曲库，也能剪辑音频、分离人声与伴奏。</p>
         <div class="hero-actions">
           <a class="blue-button" href="#download"><svg class="icon" aria-hidden="true"><use href="#ag-icon-download"></use></svg><span data-i18n="edition.download">免费下载</span></a>
           <a class="text-action" href="/assets/media/live-session.mp4?v=20261123-current" data-watch><svg class="icon" aria-hidden="true"><use href="#ag-icon-play"></use></svg><span data-i18n="edition.watch">观看实机演示</span></a>
@@ -71,7 +71,7 @@
       <div class="deck-card" data-deck-slide="single" data-picture="/assets/media/live-single.webp?v=20261123-current" data-step="-1" role="tabpanel" id="demo-panel-single" aria-labelledby="demo-tab-single" aria-hidden="true"><video muted loop playsinline preload="none" poster="/assets/media/live-single.webp?v=20261123-current" src="/assets/media/live-single.mp4?v=20261123-current" data-i18n-aria="themes.single.imageAlt" aria-label="单窗口主题中的波形与音乐管理界面"></video></div>
       <div class="deck-card" data-deck-slide="scrolling" data-picture="/assets/media/live-pro-light.png" data-step="0" role="tabpanel" id="demo-panel-scrolling" aria-labelledby="demo-tab-scrolling" aria-hidden="false"><video playsinline muted loop preload="metadata" poster="/assets/media/live-pro-light.png" src="/assets/media/live-pro.mp4?v=20261123-current" data-i18n-aria="themes.scrolling.imageAlt" aria-label="专业模式主题的大幅波形与播放控制"></video></div>
       <div class="deck-card" data-deck-slide="mini" data-picture="/assets/media/live-mini.webp?v=20261123-current" data-step="1" role="tabpanel" id="demo-panel-mini" aria-labelledby="demo-tab-mini" aria-hidden="true"><video muted loop playsinline preload="none" poster="/assets/media/live-mini.webp?v=20261123-current" src="/assets/media/live-mini.mp4?v=20261123-current" data-i18n-aria="mini.imageAlt" aria-label="AgPlayer 迷你播放器，含封面、波形和播放按钮"></video></div>
-      <div class="deck-card" data-deck-slide="mobile" data-picture="/assets/images/player-mobile-20261130.webp" data-step="2" role="tabpanel" id="demo-panel-mobile" aria-labelledby="demo-tab-mobile" aria-hidden="true"><img loading="lazy" decoding="async" src="/assets/images/player-mobile-20261130.webp" data-i18n-alt="themes.mobile.imageAlt" alt="AgPlayer 手机版音乐库、音频工具和多轨编辑界面"></div>
+      <div class="deck-card" data-deck-slide="mobile" data-picture="/assets/images/mobile-editor-landscape.webp" data-step="2" role="tabpanel" id="demo-panel-mobile" aria-labelledby="demo-tab-mobile" aria-hidden="true"><img loading="lazy" decoding="async" src="/assets/images/mobile-editor-landscape.webp" data-i18n-alt="themes.mobile.imageAlt" alt="AgPlayer 手机版横屏多轨音频编辑界面"></div>
     </div>
     <div class="deck-meta"><div class="deck-copy"><h3 data-deck-title data-i18n="themes.scrolling.name">专业模式</h3><p data-deck-description data-i18n="themes.scrolling.description">加速播放、BPM 调整与节拍网格，直观看清音乐节奏。</p></div>
       <div class="deck-actions">
@@ -95,7 +95,7 @@
       <div class="feature-heading">
         <h2 id="feature-title" data-i18n="edition.featureTitle">播放与曲库</h2>
         <p data-i18n="edition.featureIntro">用标签整理曲库、从波形选段，也可以用 EQ 和 VST3 插件调整播放效果。</p>
-        <a class="feature-tools-link" href="#tools"><span data-i18n="edition.featureTools">查看 7 项音频工具</span><span aria-hidden="true">↓</span></a>
+        <a class="feature-tools-link" href="#tools"><span data-i18n="edition.featureTools">查看 6 项音频工具</span><span aria-hidden="true">↓</span></a>
       </div>
       <div class="feature-layout">
         <div class="feature-tabs" role="tablist" data-i18n-aria="navigation.features" aria-label="功能">
@@ -107,7 +107,7 @@
           <button class="feature-tab" id="tab-plugins" type="button" role="tab" aria-selected="false" aria-controls="feature-screen" tabindex="-1" data-feature="plugins" data-src="/assets/media/live-vst3-rack.png" data-preview="/assets/media/feature-preview-plugins.webp" data-i18n="featureGuide.plugins.name">VST3 插件链</button>
           <button class="feature-tab" id="tab-reactor" type="button" role="tab" aria-selected="false" aria-controls="feature-screen" tabindex="-1" data-feature="reactor" data-src="/assets/media/live-column-reactor.png" data-preview="/assets/media/feature-preview-reactor.webp" data-i18n="featureGuide.reactor.name">柱体反应堆</button>
           <button class="feature-tab" id="tab-beach" type="button" role="tab" aria-selected="false" aria-controls="feature-screen" tabindex="-1" data-feature="beach" data-src="/assets/media/live-beach-festival.png" data-preview="/assets/media/feature-preview-beach.webp" data-i18n="featureGuide.beach.name">海滩电音节</button>
-          <button class="feature-tab" id="tab-mobile" type="button" role="tab" aria-selected="false" aria-controls="feature-screen" tabindex="-1" data-feature="mobile" data-src="/assets/images/player-mobile-20261130.webp" data-preview="/assets/media/feature-preview-mobile-20261130.webp" data-i18n="featureGuide.mobile.name">手机播放</button>
+          <button class="feature-tab" id="tab-mobile" type="button" role="tab" aria-selected="false" aria-controls="feature-screen" tabindex="-1" data-feature="mobile" data-src="/assets/images/mobile-editor-landscape.webp" data-i18n="featureGuide.mobile.name">手机播放</button>
         </div>
         <div id="feature-screen" class="feature-panel" role="tabpanel" aria-labelledby="tab-library">
           <dl class="feature-steps">
@@ -135,7 +135,6 @@
       <div class="deck-card" data-deck-slide="editing" data-picture="/assets/media/live-tool-editing-20261129.webp" data-step="0" role="tabpanel" id="tool-gallery-panel-editing" aria-labelledby="tool-gallery-tab-editing" aria-hidden="false"><img loading="lazy" decoding="async" src="/assets/media/live-tool-editing-20261129.webp" data-i18n-alt="tools.editing.title" alt="音频编辑"></div>
       <div class="deck-card" data-deck-slide="separation" data-picture="/assets/media/live-tool-separation.webp?v=20261123-current" data-step="1" role="tabpanel" id="tool-gallery-panel-separation" aria-labelledby="tool-gallery-tab-separation" aria-hidden="true"><img loading="lazy" decoding="async" src="/assets/media/live-tool-separation.webp?v=20261123-current" data-i18n-alt="tools.separation.title" alt="伴奏分离"></div>
       <div class="deck-card" data-deck-slide="conversion" data-picture="/assets/media/live-tool-conversion.webp?v=20261123-current" data-step="2" role="tabpanel" id="tool-gallery-panel-conversion" aria-labelledby="tool-gallery-tab-conversion" aria-hidden="true"><img loading="lazy" decoding="async" src="/assets/media/live-tool-conversion.webp?v=20261123-current" data-i18n-alt="tools.conversion.title" alt="格式转换"></div>
-      <div class="deck-card" data-deck-slide="cloning" data-picture="/assets/media/live-tool-cloning.webp?v=20261123-current" data-step="3" role="tabpanel" id="tool-gallery-panel-cloning" aria-labelledby="tool-gallery-tab-cloning" aria-hidden="true"><img loading="lazy" decoding="async" src="/assets/media/live-tool-cloning.webp?v=20261123-current" data-i18n-alt="tools.cloning.title" alt="声音克隆"></div>
       <div class="deck-card" data-deck-slide="metadata" data-picture="/assets/media/live-tool-metadata.webp?v=20261123-current" data-step="-3" role="tabpanel" id="tool-gallery-panel-metadata" aria-labelledby="tool-gallery-tab-metadata" aria-hidden="true"><img loading="lazy" decoding="async" src="/assets/media/live-tool-metadata.webp?v=20261123-current" data-i18n-alt="tools.metadata.title" alt="元数据修改"></div>
       <div class="deck-card" data-deck-slide="filenames" data-picture="/assets/media/live-tool-filenames.webp?v=20261123-current" data-step="-2" role="tabpanel" id="tool-gallery-panel-filenames" aria-labelledby="tool-gallery-tab-filenames" aria-hidden="true"><img loading="lazy" decoding="async" src="/assets/media/live-tool-filenames.webp?v=20261123-current" data-i18n-alt="tools.filenames.title" alt="文件名处理"></div>
       <div class="deck-card" data-deck-slide="lossless" data-picture="/assets/media/live-tool-lossless.webp?v=20261123-current" data-step="-1" role="tabpanel" id="tool-gallery-panel-lossless" aria-labelledby="tool-gallery-tab-lossless" aria-hidden="true"><img loading="lazy" decoding="async" src="/assets/media/live-tool-lossless.webp?v=20261123-current" data-i18n-alt="tools.lossless.title" alt="无损鉴别"></div>
@@ -151,7 +150,6 @@
       <button type="button" role="tab" id="tool-gallery-tab-editing" aria-controls="tool-gallery-panel-editing" aria-selected="true" tabindex="0" data-deck-choice="editing" data-title="tools.editing.title" data-description="tools.editing.description"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8 8l12 12M8 16 20 4"/></svg><span data-i18n="tools.editing.title">音频编辑</span></button>
       <button type="button" role="tab" id="tool-gallery-tab-separation" aria-controls="tool-gallery-panel-separation" aria-selected="false" tabindex="-1" data-deck-choice="separation" data-title="tools.separation.title" data-description="tools.separation.description"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M3 12h5c3 0 3-6 7-6h5m-4-4 4 4-4 4M8 12c3 0 3 6 7 6h5m-4-4 4 4-4 4"/></svg><span data-i18n="tools.separation.title">伴奏分离</span></button>
       <button type="button" role="tab" id="tool-gallery-tab-conversion" aria-controls="tool-gallery-panel-conversion" aria-selected="false" tabindex="-1" data-deck-choice="conversion" data-title="tools.conversion.title" data-description="tools.conversion.description"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M4 8h16m-5-5 5 5-5 5M20 16H4m5-5-5 5 5 5"/></svg><span data-i18n="tools.conversion.title">格式转换</span></button>
-      <button type="button" role="tab" id="tool-gallery-tab-cloning" aria-controls="tool-gallery-panel-cloning" aria-selected="false" tabindex="-1" data-deck-choice="cloning" data-title="tools.cloning.title" data-description="tools.cloning.description"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg><span data-i18n="tools.cloning.title">声音克隆</span></button>
       <button type="button" role="tab" id="tool-gallery-tab-metadata" aria-controls="tool-gallery-panel-metadata" aria-selected="false" tabindex="-1" data-deck-choice="metadata" data-title="tools.metadata.title" data-description="tools.metadata.description"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M3 3h9l9 9-9 9-9-9z"/><circle cx="8" cy="8" r="1.2"/></svg><span data-i18n="tools.metadata.title">元数据编辑</span></button>
       <button type="button" role="tab" id="tool-gallery-tab-filenames" aria-controls="tool-gallery-panel-filenames" aria-selected="false" tabindex="-1" data-deck-choice="filenames" data-title="tools.filenames.title" data-description="tools.filenames.description"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 13h8m-8 4h6"/></svg><span data-i18n="tools.filenames.title">文件名处理</span></button>
       <button type="button" role="tab" id="tool-gallery-tab-lossless" aria-controls="tool-gallery-panel-lossless" aria-selected="false" tabindex="-1" data-deck-choice="lossless" data-title="tools.lossless.title" data-description="tools.lossless.description"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m16 16 5 5M5 10h2l2-3 2 6 2-3h2"/></svg><span data-i18n="tools.lossless.title">音频检测</span></button>

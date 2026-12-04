@@ -23,4 +23,3 @@
 
 This file is a human-readable discovery aid. It is not a search submission API or a guarantee of indexing or AI citations.
 
-- 声音克隆：导入或录制参考人声，输入文字，在本机生成、试听并导出语音。
