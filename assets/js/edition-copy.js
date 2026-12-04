@@ -3,8 +3,8 @@ window.AG_COPY.zh.edition = {
   demoNav: '实机演示', guideNav: '使用指南', supportNav: '支持作者', navLabel: '主导航', footerLabel: '页脚导航',
   title1: '听见音乐', title2: '看见声音',
   intro: 'AgPlayer 是一款免费的本地音乐播放器。跟着波形找节拍，整理自己的曲库，也能剪辑音频、分离人声与伴奏。',
-  download: '免费下载', watch: '观看实机演示', desktop: 'AgPlayer 桌面版', heroCaption: '专业模式 · 滚动波形',
-  heroAlt: 'AgPlayer 中文桌面版专业模式，显示滚动波形、节拍网格和曲库。', enlarge: '放大截图', close: '关闭',
+  download: '免费下载', watch: '观看实机演示', desktop: 'AgPlayer 桌面版', heroCaption: '节拍波形 · 滚动波形',
+  heroAlt: 'AgPlayer 中文桌面版节拍波形，显示滚动波形、节拍网格和曲库。', enlarge: '放大截图', close: '关闭',
   demoTitle: '实机操作演示', demoText: '在 macOS 版 AgPlayer 中播放本地曲目，跟随波形观察节奏，再切换到随音乐变化的沉浸舞台。',
   videoLabel: 'AgPlayer 中文桌面版实机操作录屏', videoFile: '打开实机录屏', demoListen: '用自己的音乐试听',
   featureTitle: '播放与曲库', featureIntro: '用标签整理曲库、从波形选段，也可以用 EQ 和 VST3 插件调整播放效果。', featureTools: '查看 6 项音频工具',
@@ -22,8 +22,8 @@ window.AG_COPY.en.edition = {
   demoNav: 'Demo', guideNav: 'Guide', supportNav: 'Support the creator', navLabel: 'Main navigation', footerLabel: 'Footer navigation',
   title1: 'Your music.', title2: 'In full motion.',
   intro: 'A free local music player. Follow the beat on a waveform, organize your library, edit a track, or separate vocals from its backing.',
-  download: 'Download for free', watch: 'Watch the demo', desktop: 'AgPlayer for desktop', heroCaption: 'Pro mode · Scrolling waveform',
-  heroAlt: 'AgPlayer desktop in Pro mode showing the scrolling waveform, beat grid and music library.', enlarge: 'Enlarge screenshot', close: 'Close',
+  download: 'Download for free', watch: 'Watch the demo', desktop: 'AgPlayer for desktop', heroCaption: 'Beat Waveform · Scrolling waveform',
+  heroAlt: 'AgPlayer desktop in Beat Waveform showing the scrolling waveform, beat grid and music library.', enlarge: 'Enlarge screenshot', close: 'Close',
   demoTitle: 'AgPlayer in action.', demoText: 'Watch the macOS app play a local track, follow its waveform and switch to a visual stage that moves with the music.',
   videoLabel: 'Screen recording of AgPlayer for macOS in Chinese', videoFile: 'Open screen recording', demoListen: 'Try your own music',
   featureTitle: 'Playback and library.', featureIntro: 'Organize your library with tags, select clips on the waveform, and shape playback with EQ and VST3 plug-ins.', featureTools: 'Explore all 6 audio tools',
@@ -72,7 +72,7 @@ window.AG_COPY.zh.featureGuide = {
     ]
   },
   pro: {
-    name: '专业模式', alt: 'AgPlayer 专业模式实机界面，展示滚动波形、速度和 BPM 控件',
+    name: '节拍波形', alt: 'AgPlayer 节拍波形实机界面，展示滚动波形、速度和 BPM 控件',
     steps: [
       {title: '看清节拍', text: '打开「网格」，放大滚动波形，对照节拍线观察每一下鼓点的位置。'},
       {title: '按目标速度练习', text: '调整播放倍率，或直接设置目标 BPM，让同一段音乐以需要的速度播放。'},
@@ -146,7 +146,7 @@ window.AG_COPY.en.featureGuide = {
     ]
   },
   pro: {
-    name: 'Pro mode', alt: 'AgPlayer Pro mode showing the scrolling waveform, playback speed and BPM controls',
+    name: 'Beat Waveform', alt: 'AgPlayer Beat Waveform showing the scrolling waveform, playback speed and BPM controls',
     steps: [
       {title: 'See where the beat lands', text: 'Turn on the grid and zoom into the scrolling waveform to see how the drum hits line up with each beat.'},
       {title: 'Practice at a target tempo', text: 'Adjust the playback rate or enter a target BPM to hear the same passage at the speed you need.'},

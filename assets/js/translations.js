@@ -38,7 +38,7 @@ window.AG_COPY = {
       "description": "极简、纯净而强大的本地音频播放器。",
       "primaryAction": "免费下载",
       "secondaryAction": "探索波形 →",
-      "screenshotAlt": "AgPlayer 专业模式主题，展示大幅波形与音乐列表",
+      "screenshotAlt": "AgPlayer 节拍波形主题，展示大幅波形与音乐列表",
       "descriptionDetail": "用波形呈现声音细节，让播放、管理与编辑保持简单。"
     },
     "themes": {
@@ -56,9 +56,9 @@ window.AG_COPY = {
         "imageAlt": "单窗口主题中的波形与音乐管理界面"
       },
       "scrolling": {
-        "name": "专业模式",
+        "name": "节拍波形",
         "description": "加速播放、BPM 调整与节拍网格，直观看清音乐节奏。",
-        "imageAlt": "专业模式主题的大幅波形与播放控制",
+        "imageAlt": "节拍波形主题的大幅波形与播放控制",
         "mobileDescription": "加速播放、调整 BPM，用节拍网格把握节奏。"
       },
       "mobile": {
@@ -157,7 +157,7 @@ window.AG_COPY = {
       },
       "layouts": {
         "title": "三种主题 · 迷你播放",
-        "description": "经典双窗口、单窗口与专业模式随心切换，支持磁吸组合，迷你窗口置顶不打扰。"
+        "description": "经典双窗口、单窗口与节拍波形随心切换，支持磁吸组合，迷你窗口置顶不打扰。"
       },
       "library": {
         "title": "标签管理 · 精准筛选",
@@ -184,7 +184,7 @@ window.AG_COPY = {
     "tools": {
       "title": "轻便工具，留给音乐更多可能",
       "localNote": "所有处理均在本地完成，不影响音乐正常播放。",
-      "sceneAlt": "暗色工作室中，侧脸人物面对双屏；左屏显示专业模式播放器，右屏显示伴奏分离",
+      "sceneAlt": "暗色工作室中，侧脸人物面对双屏；左屏显示节拍波形播放器，右屏显示伴奏分离",
       "separation": {
         "title": "伴奏分离",
         "description": "从音频或视频中提取人声、伴奏，也可分离鼓组、贝斯等音轨；试听各轨后，按需选择导出。"
@@ -442,7 +442,7 @@ window.AG_COPY = {
       "description": "A minimal, clean, and powerful local audio player.",
       "primaryAction": "Free download",
       "secondaryAction": "Explore waveforms →",
-      "screenshotAlt": "AgPlayer Pro mode showing a large waveform and music library",
+      "screenshotAlt": "AgPlayer Beat Waveform showing a large waveform and music library",
       "descriptionDetail": "Reveal the detail in sound through waveforms. Keep playback, organization, and editing simple."
     },
     "themes": {
@@ -460,9 +460,9 @@ window.AG_COPY = {
         "imageAlt": "Waveform and library controls in the single-window theme"
       },
       "scrolling": {
-        "name": "Pro mode",
+        "name": "Beat Waveform",
         "description": "Speed up playback, adjust BPM, and follow the rhythm with a beat grid.",
-        "imageAlt": "Large waveform and playback controls in the Pro mode",
+        "imageAlt": "Large waveform and playback controls in the Beat Waveform",
         "mobileDescription": "Speed up playback, adjust BPM, and follow the beat grid."
       },
       "mobile": {
@@ -588,7 +588,7 @@ window.AG_COPY = {
     "tools": {
       "title": "Small tools. More ways to work with music.",
       "localNote": "All processing takes place locally, while your music keeps playing.",
-      "sceneAlt": "A person in profile at a dark studio desk, with the Pro mode player on the left monitor and stem separation on the right",
+      "sceneAlt": "A person in profile at a dark studio desk, with the Beat Waveform player on the left monitor and stem separation on the right",
       "separation": {
         "title": "Vocal and stem separation",
         "description": "Extract vocals and accompaniment from audio or video, and split drums, bass, and other stems. Preview each track and export only the parts you need."
