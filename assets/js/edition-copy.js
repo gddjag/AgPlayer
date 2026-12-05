@@ -11,7 +11,7 @@ window.AG_COPY.zh.edition = {
   library: '曲库管理', libraryDesc: '用歌单、标签和评分整理本地音乐，在同一窗口浏览曲库、查看整首歌的波形。', libraryAlt: 'AgPlayer 曲库管理与整曲波形的真实软件截图',
   edit: '多轨音频编辑', editDesc: '把片段排列在时间线上，通过波形选段、分割和裁剪，再调整音量与淡入淡出。', editAlt: 'AgPlayer 中文音频编辑器，显示波形选区、BPM 与导出控件',
   stems: '人声与伴奏分离', stemsDesc: '在设备上将歌曲拆分为人声与伴奏，分轨试听、分别导出。可提取的音轨取决于所选模型。', stemsAlt: 'AgPlayer 中文人声与伴奏分离工具，显示模型与导出选项',
-  stage: '沉浸舞台', stageDesc: '播放音乐时打开沉浸窗口，在柱体反应堆或海滩电音节里观看场景随节奏变化。', stageAlt: 'AgPlayer 桌面版随音乐变化的沉浸舞台实机画面',
+  stage: '沉浸舞台', stageDesc: '播放音乐时打开沉浸窗口，在海滩电音节里观看场景随节奏变化。', stageAlt: 'AgPlayer 桌面版随音乐变化的沉浸舞台实机画面',
   mobile: '手机播放', mobileDesc: 'Android 版将曲库、波形播放与音频工具放进手机。打开一首本地歌曲，即可查看播放进度和整曲波形。', mobileAlt: 'AgPlayer 安卓版的音乐库、音频工具、多轨编辑与波形播放界面',
   moreTools: '更多音频工具', convert: '格式转换', convertDesc: '批量转换音频，调整采样率与声道。', metadata: '元数据编辑', metadataDesc: '批量整理歌曲标题、艺人、专辑和封面。', rename: '文件名处理', renameDesc: '预览命名结果，再统一修改文件名。', lossless: '无损鉴别', losslessDesc: '查看频谱与分析结果，辅助判断音源质量。',
   chapterList: '演示片段', chapterLibrary: '曲库播放', chapterPro: '专业波形', chapterStage: '沉浸舞台',
@@ -83,16 +83,8 @@ window.AG_COPY.zh.featureGuide = {
     name: '沉浸舞台', alt: 'AgPlayer 沉浸窗口中由当前音乐驱动的可视化场景',
     steps: [
       {title: '从当前曲目进入舞台', text: '播放音乐时打开沉浸窗口，画面会跟随当前音频变化。'},
-      {title: '切换场景', text: '在场景列表中选择「柱体反应堆」或「海滩电音节」，观看同一首歌的不同舞台。'},
+      {title: '切换场景', text: '在场景列表中选择「海滩电音节」，观看舞台随音乐变化。'},
       {title: '让舞台随歌变化', text: '让预设定时或在换歌时轮换，也可以开启歌曲自适应配色。'}
-    ]
-  },
-  reactor: {
-    name: '柱体反应堆', alt: 'AgPlayer 柱体反应堆场景，使用深海蓝曜预设',
-    steps: [
-      {title: '让柱体跟随音乐', text: '播放歌曲后打开沉浸视觉，立体柱阵随声音起伏。'},
-      {title: '选择配色', text: '试试截图中的「深海蓝曜」，也可以自定义颜色。'},
-      {title: '自动轮换预设', text: '可让配色定时切换，或在换歌时切换。'}
     ]
   },
   beach: {
@@ -157,16 +149,8 @@ window.AG_COPY.en.featureGuide = {
     name: 'Immersive stage', alt: 'A music-reactive visual scene in the AgPlayer desktop immersive window',
     steps: [
       {title: 'Open the stage', text: 'Open the immersive window while a track plays. The scene responds to the audio you are listening to.'},
-      {title: 'Switch scenes', text: 'Choose the column reactor or the beach festival from the scene list to see the same track on different stages.'},
+      {title: 'Switch scenes', text: 'Choose Beach Music Festival from the scene list to see the stage respond to the music.'},
       {title: 'Let the stage follow the song', text: 'Cycle through presets on a timer or when the track changes. Turn on adaptive colors to match each song.'}
-    ]
-  },
-  reactor: {
-    name: 'Column Reactor', alt: 'AgPlayer Column Reactor scene with a deep blue color preset',
-    steps: [
-      {title: 'Watch the columns move to the music', text: 'Open the immersive visualizer while a track plays to see the 3D columns respond to the audio.'},
-      {title: 'Choose a color palette', text: 'Try the deep blue preset shown here or set your own colors.'},
-      {title: 'Cycle presets automatically', text: 'Switch palettes on a timer or when the track changes.'}
     ]
   },
   beach: {
