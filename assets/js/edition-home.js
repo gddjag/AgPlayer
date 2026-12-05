@@ -69,6 +69,8 @@
   const panel = document.querySelector('#feature-screen');
   const image = panel.querySelector('img');
   const photoLink = panel.querySelector('.shot-open');
+  const featureDemo = panel.querySelector('[data-feature-demo]');
+  const featureCaption = panel.querySelector('[data-feature-copy="name"]');
   const featureCopy = panel.querySelectorAll('[data-feature-copy]');
   const imageStatus = panel.querySelector('.feature-image-status');
   let screenshotRequest = 0;
@@ -96,6 +98,9 @@
       });
     }
     photoLink.href = tab.dataset.src;
+    const showDemo = tab.dataset.feature === 'beach';
+    featureDemo.hidden = !showDemo;
+    featureCaption.hidden = showDemo;
     image.dataset.i18nAlt = prefix + 'alt';
     image.alt = AG.t(image.dataset.i18nAlt);
     featureCopy.forEach(el => {
