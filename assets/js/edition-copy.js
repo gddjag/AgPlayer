@@ -72,11 +72,11 @@ window.AG_COPY.zh.featureGuide = {
     ]
   },
   pro: {
-    name: '节拍波形', alt: 'AgPlayer 节拍波形实机界面，展示滚动波形、速度和 BPM 控件',
+    name: '节拍波形', alt: "AgPlayer 节拍波形试玩版，显示备曲入口、当前拍和全曲总拍数",
     steps: [
-      {title: '看清节拍', text: '打开「网格」，放大滚动波形，对照节拍线观察每一下鼓点的位置。'},
-      {title: '按目标速度练习', text: '调整播放倍率，或直接设置目标 BPM，让同一段音乐以需要的速度播放。'},
-      {title: '变速时保持音调', text: '启用「保持音调」后再调整速度，可保留人声和旋律的原有音高。'}
+      {title: "查看当前拍与总拍数", text: "滚动波形配合节拍网格显示鼓点位置，整曲波形上方显示当前拍和全曲总拍数。可校准首拍与网格，也可设定目标 BPM 并保持音调。"},
+      {title: "用标记和循环备曲", text: "展开「备曲」添加或调用 A–H 热键点、记忆点和循环，预先标好进歌、转段和混音的位置。"},
+      {title: "导入与导出 DJ 作业", text: "在「备曲」里点双向箭头。支持双向交换 rekordbox XML、Traktor NML、VirtualDJ 列表和 Serato crate，并可导入 Engine DJ 数据库及 djay CSV。Engine DJ 和 djay 可通过 rekordbox XML 中转导出。歌单、网格、标记和循环的保留范围取决于格式。"}
     ]
   },
   stage: {
@@ -138,11 +138,11 @@ window.AG_COPY.en.featureGuide = {
     ]
   },
   pro: {
-    name: 'Beat Waveform', alt: 'AgPlayer Beat Waveform showing the scrolling waveform, playback speed and BPM controls',
+    name: 'Beat Waveform', alt: "AgPlayer Beat Waveform preview showing the DJ prep control and the current and total beat counts",
     steps: [
-      {title: 'See where the beat lands', text: 'Turn on the grid and zoom into the scrolling waveform to see how the drum hits line up with each beat.'},
-      {title: 'Practice at a target tempo', text: 'Adjust the playback rate or enter a target BPM to hear the same passage at the speed you need.'},
-      {title: 'Keep the original pitch', text: 'Enable pitch lock before changing the speed to preserve the pitch of the vocals and melody.'}
+      {title: "See the current beat and total beat count", text: "Line up drum hits on the scrolling beat grid and read the current and total beats above the overview waveform. Calibrate the first beat and grid, or set a target BPM with pitch lock."},
+      {title: "Prepare tracks with cues and loops", text: "Open DJ Prep to set or recall A–H hot cues, memory cues and loops for transitions and mix points."},
+      {title: "Import and export DJ work", text: "Use the two-way arrow in DJ Prep. Exchange rekordbox XML, Traktor NML, VirtualDJ lists and Serato crates. Import Engine DJ databases and djay CSV, and export to those workflows via rekordbox XML. Playlist, grid, cue and loop support varies by format."}
     ]
   },
   stage: {
