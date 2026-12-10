@@ -135,6 +135,21 @@ export async function githubRequest(url, binary = false, fetcher = fetch) {
   throw new Error('Too many GitHub asset redirects');
 }
 
+function desktopVariants(tag) {
+  const version = tag.slice(1);
+  const models = '（内置伴奏分离模型版本）';
+  return [
+    { id: 'windows-models', architectures: ['x64', 'arm64'], bundledModels: true,
+      mirror: `AgPlayer-Setup-${version}-x64-arm64-bundled-models.exe`, name: `AgPlayer-Setup-${version}-x64-arm64${models}.exe` },
+    { id: 'macos-arm64', architectures: ['arm64'], bundledModels: false,
+      mirror: `AgPlayer-${version}-macOS-arm64.dmg`, name: `AgPlayer-${version}-macOS-arm64.dmg` },
+    { id: 'macos-x86_64', architectures: ['x86_64'], bundledModels: false,
+      mirror: `AgPlayer-${version}-macOS-x86_64.dmg`, name: `AgPlayer-${version}-macOS-x86_64.dmg` },
+    { id: 'macos-models', architectures: ['arm64', 'x86_64'], bundledModels: true,
+      mirror: `AgPlayer-${version}-macOS-universal-bundled-models.dmg`, name: `AgPlayer-${version}-macOS-universal${models}.dmg` }
+  ];
+}
+
 async function snapshot(tag) {
   const release = await (await githubRequest(`${api}/releases/tags/${tag}`)).json();
   if (!Number.isSafeInteger(release.id)) throw new Error('Invalid release ID');
@@ -145,8 +160,23 @@ async function snapshot(tag) {
     assets.push(...batch);
     if (batch.length < 100) break;
   }
+  const assetMeta = ({ id, name, size, digest, updated_at }) => ({ id, name, size, digest, updated_at });
+  const variants = [];
+  let sourceCommit;
+  if (compareVersions(tag.slice(1), '1.1.8') >= 0) {
+    sourceCommit = release.body?.match(/构建来源：`([a-f0-9]{40})`/)?.[1];
+    if (!sourceCommit) throw new Error('Desktop variants require a source commit in the release notes');
+    for (const {mirror} of desktopVariants(tag)) {
+      const asset = assets.find(item => item.name === mirror);
+      if (!asset || asset.state !== 'uploaded' || !Number.isSafeInteger(asset.id) || asset.id <= 0
+          || !Number.isSafeInteger(asset.size) || asset.size <= 0 || !/^sha256:[a-f0-9]{64}$/.test(asset.digest)) {
+        throw new Error(`Missing verified desktop variant: ${mirror}`);
+      }
+      variants.push(assetMeta(asset));
+    }
+  }
   return {
-    publishedAt: release.published_at,
+    publishedAt: release.published_at, sourceCommit, variants,
     releaseNotesUrl: release.html_url,
     assets: selectAssets(release, assets, tag).map(({ id, name, size, digest, updated_at }) => ({ id, name, size, digest, updated_at }))
   };
@@ -162,7 +192,7 @@ export async function download(tag, directory) {
   const release = await snapshot(tag);
   await mkdir(directory, { recursive: true });
   const files = [];
-  for (const asset of release.assets) {
+  for (const asset of [...release.assets, ...release.variants]) {
     const path = join(directory, asset.name);
     const response = await githubRequest(`${api}/releases/assets/${asset.id}`, true);
     await pipeline(Readable.fromWeb(response.body), createWriteStream(path));
@@ -172,7 +202,10 @@ export async function download(tag, directory) {
     files.push({ name: asset.name, size: asset.size, sha256: hash });
   }
   if (JSON.stringify(release) !== JSON.stringify(await snapshot(tag))) throw new Error('Release assets changed during download; rerun after all uploads finish');
-  await writeFile(join(directory, 'manifest.json'), JSON.stringify({ tag, publishedAt: release.publishedAt, releaseNotesUrl: release.releaseNotesUrl, files }));
+  const names = new Set(release.variants.map(asset => asset.name));
+  await writeFile(join(directory, 'manifest.json'), JSON.stringify({ tag, publishedAt: release.publishedAt,
+    releaseNotesUrl: release.releaseNotesUrl, files: files.filter(file => !names.has(file.name)),
+    variants: files.filter(file => names.has(file.name)), sourceCommit: release.sourceCommit }));
   await writeFile(join(directory, 'SHA256SUMS'), files.map(file => `${file.sha256}  ${file.name}\n`).join(''));
   console.log(`Verified ${files.length} installer asset(s) for ${tag}`);
 }
@@ -190,22 +223,25 @@ export async function upload(tag, directory, run = execFileSync) {
   const sums = manifest.files.map(file => `${file.sha256}  ${file.name}\n`).join('');
   if (await readFile(join(directory, 'SHA256SUMS'), 'utf8') !== sums) throw new Error('Checksum file changed after verification');
   const aws = args => run('aws', [...args, '--endpoint-url', endpoint, '--region', 'auto'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+  function existingR2Object(key) {
+    try {
+      return JSON.parse(aws(['s3api', 'head-object', '--bucket', bucket, '--key', key]));
+    } catch (error) {
+      const details = String(error.stderr ?? '') + ' ' + String(error.message ?? '');
+      if (error.message === 'NoSuchKey' || String(error.stderr ?? '').trim() === 'NoSuchKey'
+          || /[(](?:NoSuchKey|404)[)] when calling the HeadObject operation:/.test(details)) return null;
+      throw error;
+    }
+  }
   const missing = [];
   // Preflight every immutable installer before creating any new release object.
   for (const file of manifest.files) {
     const key = `releases/${tag}/${file.name}`;
-    let existing;
-    try {
-      existing = aws(['s3api', 'head-object', '--bucket', bucket, '--key', key]);
-    } catch (error) {
-      const details = `${error.stderr ?? ''} ${error.message ?? ''}`;
-      // AWS HeadObject reports a missing key as 404; other failures stay fatal.
-      if (error.message !== 'NoSuchKey' && String(error.stderr ?? '').trim() !== 'NoSuchKey'
-          && !/\((?:NoSuchKey|404)\) when calling the HeadObject operation:/.test(details)) throw error;
+    const head = existingR2Object(key);
+    if (!head) {
       missing.push(file);
       continue;
     }
-    const head = JSON.parse(existing);
     if (head.ContentLength !== file.size || head.Metadata?.sha256 !== file.sha256) {
       throw new Error(`Immutable R2 installer conflicts with existing object: ${file.name}`);
     }
@@ -215,6 +251,48 @@ export async function upload(tag, directory, run = execFileSync) {
     aws(['s3', 'cp', join(directory, file.name), `s3://${bucket}/${key}`, '--only-show-errors', '--content-type', 'application/octet-stream', '--metadata', `sha256=${file.sha256}`]);
     const head = JSON.parse(aws(['s3api', 'head-object', '--bucket', bucket, '--key', key]));
     if (head.ContentLength !== file.size || head.Metadata?.sha256 !== file.sha256) throw new Error(`R2 object verification failed: ${file.name}`);
+  }
+  if (compareVersions(tag.slice(1), '1.1.8') >= 0) {
+    for (const file of manifest.files) {
+      const readback = join(directory, `verified-${file.name}`);
+      aws(['s3api', 'get-object', '--bucket', bucket, '--key', `releases/${tag}/${file.name}`, readback]);
+      if ((await stat(readback)).size !== file.size || await sha256(readback) !== file.sha256) {
+        throw new Error(`Installer R2 readback mismatch: ${file.name}`);
+      }
+    }
+  }
+  let variantsPath;
+  if (compareVersions(tag.slice(1), '1.1.8') >= 0) {
+    if (!/^[a-f0-9]{40}$/.test(manifest.sourceCommit) || manifest.variants?.length !== 4) {
+      throw new Error('Invalid variant metadata');
+    }
+    const files = [];
+    for (const {mirror, ...entry} of desktopVariants(tag)) {
+      const asset = manifest.variants.find(file => file.name === mirror);
+      const path = join(directory, mirror);
+      if (!asset || !Number.isSafeInteger(asset.size) || asset.size <= 0
+          || (await stat(path)).size !== asset.size || await sha256(path) !== asset.sha256) {
+        throw new Error(`Variant checksum mismatch: ${mirror}`);
+      }
+      const key = `releases/${tag}/${entry.name}`;
+      const head = await existingR2Object(key);
+      if (head && (head.ContentLength !== asset.size || head.Metadata?.sha256 !== asset.sha256)) {
+        throw new Error(`Immutable R2 variant conflict: ${entry.name}`);
+      }
+      if (!head) aws(['s3', 'cp', path, `s3://${bucket}/${key}`, '--only-show-errors',
+        '--content-type', 'application/octet-stream', '--metadata', `sha256=${asset.sha256}`]);
+      const readback = join(directory, `verified-${mirror}`);
+      aws(['s3api', 'get-object', '--bucket', bucket, '--key', key, readback]);
+      if ((await stat(readback)).size !== asset.size || await sha256(readback) !== asset.sha256) {
+        throw new Error(`Variant R2 readback mismatch: ${entry.name}`);
+      }
+      files.push({ ...entry, sourceCommit: manifest.sourceCommit, size: asset.size, sha256: asset.sha256,
+        githubUrl: `${githubBase}/releases/download/${tag}/${mirror}`,
+        r2Url: `${publicBase}/releases/${tag}/${encodeURIComponent(entry.name)}` });
+    }
+    variantsPath = join(directory, 'desktop-variants.json');
+    await writeFile(variantsPath, JSON.stringify({schemaVersion: 1, kind: 'desktop-download-variants',
+      version: tag.slice(1), tag, files}, null, 2) + '\n');
   }
   // Publish checksums only after every installer has been uploaded and verified.
   aws(['s3', 'cp', join(directory, 'SHA256SUMS'), `s3://${bucket}/releases/${tag}/SHA256SUMS`, '--only-show-errors', '--content-type', 'text/plain; charset=utf-8', '--cache-control', 'no-cache']);
@@ -247,6 +325,8 @@ export async function upload(tag, directory, run = execFileSync) {
       }
     }
   }
+  if (variantsPath) aws(['s3', 'cp', variantsPath, `s3://${bucket}/updates/desktop-variants.json`,
+    '--only-show-errors', '--content-type', 'application/json; charset=utf-8', '--cache-control', 'no-cache']);
   const latestPath = join(directory, 'latest.json');
   await writeFile(latestPath, `${JSON.stringify(latest, null, 2)}\n`);
   if (latest.files.some(file => file.name.endsWith('.dmg'))) {
