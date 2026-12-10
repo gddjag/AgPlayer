@@ -206,7 +206,7 @@ export async function download(tag, directory) {
   await writeFile(join(directory, 'manifest.json'), JSON.stringify({ tag, publishedAt: release.publishedAt,
     releaseNotesUrl: release.releaseNotesUrl, files: files.filter(file => !names.has(file.name)),
     variants: files.filter(file => names.has(file.name)), sourceCommit: release.sourceCommit }));
-  await writeFile(join(directory, 'SHA256SUMS'), files.map(file => `${file.sha256}  ${file.name}\n`).join(''));
+  await writeFile(join(directory, 'SHA256SUMS'), files.filter(file => !names.has(file.name)).map(file => `${file.sha256}  ${file.name}\n`).join(''));
   console.log(`Verified ${files.length} installer asset(s) for ${tag}`);
 }
 
