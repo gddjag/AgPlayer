@@ -39,6 +39,22 @@ window.AG_COPY.en.edition = {
 };
 
 window.AG_COPY.zh.featureGuide = {
+  accompaniment: {
+    name: "一键伴奏",
+    steps: [
+      {title: "播放时切换伴奏", text: "播放本地歌曲时，点击「一键伴奏」压低人声，边听边跟唱或练习。再次点击「恢复原曲」即可切回。"},
+      {title: "按需试听纯人声", text: "在即时分离设置中可选择「纯人声」，单独试听演唱部分。"},
+      {title: "准备分离模型", text: "如果提示缺少模型，可先到「音频工具」下载所需的伴奏分离模型。实际分离效果取决于原始混音。"}
+    ]
+  },
+  tonality: {
+    name: "调性",
+    steps: [
+      {title: "在 BPM 旁查看调性", text: "歌曲信息和曲库列表可显示调性。设置中可选标准音名、Camelot 编码或同时显示两种格式。"},
+      {title: "按调性备曲", text: "在曲库里对选中歌曲执行批量调性分析，挑选适合接歌或混音的曲目。也可以在歌曲属性中手动修正并锁定结果。"},
+      {title: "查看升降调后的结果", text: "升降调时可查看当前播放调性，便于对照原调并选择合适的音高。"}
+    ]
+  },
   library: {
     name: '曲库整理', alt: 'AgPlayer 经典双窗口中的曲库、文件夹、评分和 BPM 筛选栏',
     steps: [
@@ -105,6 +121,22 @@ window.AG_COPY.zh.featureGuide = {
   }
 };
 window.AG_COPY.en.featureGuide = {
+  accompaniment: {
+    name: "One-click accompaniment",
+    steps: [
+      {title: "Switch to accompaniment during playback", text: "While a local track is playing, select One-click Accompaniment to reduce the vocals and practice or sing along. Select Restore Original to switch back."},
+      {title: "Preview isolated vocals", text: "Choose Vocals Only in the live separation settings to listen to the vocal part on its own."},
+      {title: "Get the separation model", text: "If prompted, download the required stem separation model in Audio Tools. Separation quality depends on the original mix."}
+    ]
+  },
+  tonality: {
+    name: "Musical key",
+    steps: [
+      {title: "See the key next to BPM", text: "Track details and the library can show musical key. Choose standard note names, Camelot codes, or both in Settings."},
+      {title: "Prepare tracks for harmonic mixing", text: "Analyze selected tracks in bulk to find keys that fit your mix. You can also correct and lock a result in Track Properties."},
+      {title: "Check the key after transposing", text: "See the playback key after a pitch adjustment and compare it with the original."}
+    ]
+  },
   library: {
     name: 'Music library', alt: 'AgPlayer in classic dual-window mode showing library folders, star ratings and the BPM filter',
     steps: [

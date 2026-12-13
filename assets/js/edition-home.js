@@ -67,7 +67,8 @@
   recording.addEventListener('close', () => video.pause());
 
   const panel = document.querySelector('#feature-screen');
-  const image = panel.querySelector('img');
+  const figure = panel.querySelector('.feature-figure');
+  const image = figure.querySelector('img');
   const photoLink = panel.querySelector('.shot-open');
   const featureDemo = panel.querySelector('[data-feature-demo]');
   const featureCaption = panel.querySelector('[data-feature-copy="name"]');
@@ -77,7 +78,9 @@
   window.agTabs([...document.querySelectorAll('.feature-tab')], tab => {
     const prefix = 'featureGuide.' + tab.dataset.feature + '.';
     const preview = tab.dataset.preview || tab.dataset.src;
-    if (image.getAttribute('src') !== preview || imageStatus.dataset.state === 'failed') {
+    figure.hidden = !preview;
+    panel.classList.toggle('feature-panel-text', !preview);
+    if (preview && (image.getAttribute('src') !== preview || imageStatus.dataset.state === 'failed')) {
       const request = ++screenshotRequest;
       const english = document.documentElement.lang === 'en';
       image.style.visibility = 'hidden';
@@ -97,12 +100,14 @@
         imageStatus.textContent = english ? 'Preview unavailable. Open the original with the zoom button.' : '预览加载失败，可用放大按钮查看原图。';
       });
     }
-    photoLink.href = tab.dataset.src;
+    if (preview) photoLink.href = tab.dataset.src;
     const showDemo = tab.dataset.feature === 'beach';
     featureDemo.hidden = !showDemo;
     featureCaption.hidden = showDemo;
-    image.dataset.i18nAlt = prefix + 'alt';
-    image.alt = AG.t(image.dataset.i18nAlt);
+    if (preview) {
+      image.dataset.i18nAlt = prefix + 'alt';
+      image.alt = AG.t(image.dataset.i18nAlt);
+    }
     featureCopy.forEach(el => {
       el.dataset.i18n = prefix + el.dataset.featureCopy;
       el.textContent = AG.t(el.dataset.i18n);

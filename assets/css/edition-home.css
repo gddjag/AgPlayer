@@ -53,6 +53,8 @@ html[lang="en"] .hero-message h1 { font-size: clamp(55px,5.3vw,94px); letter-spa
 .feature-tab:hover { color: #eef1fa; border-color: #67779a; }
 .feature-tab[aria-selected="true"] { background: #26304a; border-color: #7188bd; color: #edf1ff; }
 .feature-panel { display: grid; grid-template-columns: minmax(230px,.8fr) minmax(0,1.45fr); gap: clamp(24px,5vw,80px); align-items: center; }
+.feature-panel.feature-panel-text { grid-template-columns: minmax(0, 1fr); }
+.feature-panel-text .feature-steps { max-width: 72ch; }
 .feature-steps { margin: 0; }
 .feature-steps > div { padding-block: clamp(10px,2svh,22px); border-top: 1px solid var(--line); }
 .feature-steps dt { color: var(--ink); font-weight: 650; font-size: clamp(17px,1.5vw,23px); line-height: 1.4; }
