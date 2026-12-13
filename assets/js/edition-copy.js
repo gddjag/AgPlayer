@@ -223,6 +223,7 @@ for (const [language, copy] of Object.entries({
     },
     mobileTitle: '手机音频工具',
     mobileAlt: 'AgPlayer 手机版横屏多轨音频编辑界面',
+    mobileHeroAlt: 'AgPlayer 手机版的音乐库、音频工具、多轨编辑与波形播放界面',
     mobileLast: '打开「音频工具」，使用音频编辑、伴奏分离等工具。'
   },
   en: {
@@ -240,6 +241,7 @@ for (const [language, copy] of Object.entries({
     },
     mobileTitle: 'Mobile audio tools',
     mobileAlt: 'AgPlayer mobile multitrack audio editor in landscape',
+    mobileHeroAlt: 'AgPlayer mobile showing its music library, audio tools, multitrack editor and waveform player',
     mobileLast: 'Open Audio Tools for editing and stem separation.'
   }
 })) {
@@ -252,5 +254,5 @@ for (const [language, copy] of Object.entries({
   product.featureGuide.mobile.name = copy.mobileTitle;
   product.featureGuide.mobile.alt = copy.mobileAlt;
   product.featureGuide.mobile.steps[2].text = copy.mobileLast;
-  product.themes.mobile.imageAlt = copy.mobileAlt;
+  product.themes.mobile.imageAlt = copy.mobileHeroAlt;
 }
