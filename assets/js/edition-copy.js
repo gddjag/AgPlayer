@@ -42,7 +42,7 @@ window.AG_COPY.zh.featureGuide = {
   accompaniment: {
     name: "一键伴奏", alt: "AgPlayer 一键伴奏菜单，显示原曲、伴奏、纯人声和即时升降调选项",
     steps: [
-      {title: "播放时切换伴奏", text: "播放本地歌曲时，点击「一键伴奏」压低人声，边听边跟唱或练习。再次点击「恢复原曲」即可切回。"},
+      {title: "播放时切换伴奏", text: "一键伴奏和即时升降调仅限电脑版。播放本地歌曲时，点击「一键伴奏」压低人声，点击「恢复原曲」即可切回。手机可在「音频工具」中分离人声和伴奏或调整音调。"},
       {title: "即时升降调", text: "在「一键伴奏」菜单中点减号、加号或拖动滑块，可在上下 12 个半音内调整音高。菜单会显示原调和调整后的调性，点「复原」回到原调。也可在菜单中选择「纯人声」单独试听。"},
       {title: "准备分离模型", text: "如果提示缺少模型，可先到「音频工具」下载所需的伴奏分离模型。实际分离效果取决于原始混音。"}
     ]
@@ -124,7 +124,7 @@ window.AG_COPY.en.featureGuide = {
   accompaniment: {
     name: "One-click accompaniment", alt: "AgPlayer accompaniment menu showing Original, Accompaniment, Vocals Only, and pitch controls",
     steps: [
-      {title: "Switch to accompaniment during playback", text: "While a local track is playing, select One-click Accompaniment to reduce the vocals and practice or sing along. Select Restore Original to switch back."},
+      {title: "Switch to accompaniment during playback", text: "One-click Accompaniment and live pitch shifting are available on desktop only. Select it during playback to reduce the vocals, then select Restore Original to switch back. On mobile, use Audio Tools to separate vocals and accompaniment or change the pitch."},
       {title: "Transpose in real time", text: "Use the minus and plus buttons or the slider in the accompaniment menu to shift pitch up or down by up to 12 semitones. Compare the original and shifted keys, then select Reset to return to the original key. The menu also offers Vocals Only."},
       {title: "Get the separation model", text: "If prompted, download the required stem separation model in Audio Tools. Separation quality depends on the original mix."}
     ]
