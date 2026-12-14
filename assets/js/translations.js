@@ -277,7 +277,8 @@ window.AG_COPY = {
         "downloadHelpVerify": "打开文件前，请核对本页对应安装包的 SHA-256 校验值；不一致请勿运行。",
         "downloadHelpCaution": "以上仅适用于“不常下载”等信誉提示。若明确提示病毒或恶意软件，请停止操作并联系作者。无需关闭 SmartScreen 或杀毒软件。",
         "downloadHelpLink": "Microsoft Edge 下载帮助（微软官方）",
-        "modelsNote": "常规纯净版不含伴奏分离模型，可在「音频工具」中按需下载。"
+        "modelsNote": "常规纯净版不含伴奏分离模型，可在「音频工具」中按需下载。",
+        "runtimeNote": "内置版含 MDX KARA，首次配置推理环境需联网。"
       },
       "checksum": {
         "label": "SHA-256 校验值",
@@ -295,6 +296,7 @@ window.AG_COPY = {
         "intel": "Intel（常规纯净版）",
         "bundled": "Apple / Intel（内置模型版本）",
         "modelsNote": "常规纯净版不含伴奏分离模型，可在「音频工具」中按需下载。",
+        "runtimeNote": "内置版含 MDX KARA，首次配置推理环境需联网。",
         "security": "此版本尚未经过 Apple 公证。首次打开如遇系统提示，请先阅读 Apple 官方教程，并确认文件来自可信来源。",
         "help": "在 Mac 上安全地打开 App（Apple 官方教程）"
       },
@@ -682,7 +684,8 @@ window.AG_COPY = {
         "downloadHelpVerify": "Before opening the file, compare its SHA-256 hash with the value for the selected installer on this page. Do not run it if they differ.",
         "downloadHelpCaution": "These steps apply only to reputation warnings such as “not commonly downloaded”. If malware or a virus is explicitly reported, stop and contact the author. There is no need to turn off SmartScreen or antivirus protection.",
         "downloadHelpLink": "Microsoft Edge download help (official)",
-        "modelsNote": "The standard clean edition does not include separation models. Download them on demand in Audio Tools."
+        "modelsNote": "The standard clean edition does not include separation models. Download them on demand in Audio Tools.",
+        "runtimeNote": "The bundled edition includes MDX KARA. Initial runtime setup requires an internet connection."
       },
       "checksum": {
         "label": "SHA-256 checksum",
@@ -700,6 +703,7 @@ window.AG_COPY = {
         "intel": "Intel · Standard",
         "bundled": "Apple / Intel · Models included",
         "modelsNote": "The standard clean edition does not include separation models. Download them on demand in Audio Tools.",
+        "runtimeNote": "The bundled edition includes MDX KARA. Initial runtime setup requires an internet connection.",
         "security": "This build is not Apple-notarized. If macOS shows a warning on first launch, read Apple's official guide and verify that the file came from a trusted source.",
         "help": "Safely open apps on Mac (Apple Support)"
       },
