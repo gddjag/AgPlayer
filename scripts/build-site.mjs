@@ -45,10 +45,6 @@ await mkdir(output);
 for (const entry of ['listen.html', 'download.html', 'about.html', 'support.html', 'assets', 'privacy', 'updates', 'immersive-stage.html', 'CNAME', 'docs/releases', '404.html', 'robots.txt', 'sitemap.xml', 'llms.txt', 'indexnow-key.txt', '_redirects', 'baidu_verify_codeva-WXajBvTPGJ.html']) {
   await cp(join(root, entry), join(output, entry), { recursive: true });
 }
-for (const screenshot of ['伴奏分离', '格式转换', '元数据编辑', '文件名处理', '无损鉴别']) {
-  const entry = `UI/${screenshot}.png`;
-  await cp(join(root, entry), join(output, entry));
-}
 await writeFile(join(output, 'index.html'), page);
 // Keep the labels for previous releases until the published installers all include KARA.
 const variants = JSON.parse(await read('updates/desktop-variants.json'));
