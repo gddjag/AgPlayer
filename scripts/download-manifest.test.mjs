@@ -486,7 +486,7 @@ test('forged, incomplete or wrong-architecture variants never enable extra insta
     v => { variant(v, 'windows-models').r2Url = 'https://example.com/fake.exe'; },
     v => {
       const win = variant(v, 'windows-models');
-      win.githubUrl = win.githubUrl.replace('-bundled-models.exe', encodeURIComponent('（内置伴奏分离模型版本）.exe'));
+      win.githubUrl = win.githubUrl.replace(/(?:-bundled-models)?\.exe$/, encodeURIComponent('（内置伴奏分离模型版本）.exe'));
     },
     v => { variant(v, 'windows-models').architectures = ['x64']; },
     v => { variant(v, 'macos-models').bundledModels = false; },

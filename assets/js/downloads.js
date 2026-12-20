@@ -6,8 +6,8 @@
   const publishedDesktopVariants = {
   "schemaVersion": 1,
   "kind": "desktop-download-variants",
-  "version": "1.2.4",
-  "tag": "v1.2.4",
+  "version": "1.2.5",
+  "tag": "v1.2.5",
   "files": [
     {
       "id": "windows-models",
@@ -15,39 +15,39 @@
         "x64",
         "arm64"
       ],
+      "name": "AgPlayer-Setup-1.2.5-x64-arm64.exe",
       "bundledModels": true,
-      "name": "AgPlayer-Setup-1.2.4-x64-arm64（内置伴奏分离模型版本）.exe",
-      "sourceCommit": "bf6624976ee05e08695f297dd4eb8f6950c3a93c",
-      "size": 198747392,
-      "sha256": "2862fa69bb9c5e67c898f252432cdbd38d2485c7aa0324d290eaedb132afc712",
-      "githubUrl": "https://github.com/gddjag/AgPlayer/releases/download/v1.2.4/AgPlayer-Setup-1.2.4-x64-arm64-bundled-models.exe",
-      "r2Url": "https://download.agplayer.com/releases/v1.2.4/AgPlayer-Setup-1.2.4-x64-arm64%EF%BC%88%E5%86%85%E7%BD%AE%E4%BC%B4%E5%A5%8F%E5%88%86%E7%A6%BB%E6%A8%A1%E5%9E%8B%E7%89%88%E6%9C%AC%EF%BC%89.exe"
+      "sourceCommit": "76c59d284fc618e8d367891d1d837cfa546ec467",
+      "size": 167254366,
+      "sha256": "9f53faba7eab6a282cca27a4f8802c6018df43d5298ced30a0f510d8f2d0b265",
+      "githubUrl": "https://github.com/gddjag/AgPlayer/releases/download/v1.2.5/AgPlayer-Setup-1.2.5-x64-arm64.exe",
+      "r2Url": "https://download.agplayer.com/releases/v1.2.5/AgPlayer-Setup-1.2.5-x64-arm64.exe"
     },
     {
       "id": "macos-arm64",
       "architectures": [
         "arm64"
       ],
-      "bundledModels": false,
-      "name": "AgPlayer-1.2.4-macOS-arm64.dmg",
-      "sourceCommit": "bf6624976ee05e08695f297dd4eb8f6950c3a93c",
-      "size": 66503068,
-      "sha256": "104a0978e987ebbc31635294aa39f173e68fff59955f8642f40126ef431f8990",
-      "githubUrl": "https://github.com/gddjag/AgPlayer/releases/download/v1.2.4/AgPlayer-1.2.4-macOS-arm64.dmg",
-      "r2Url": "https://download.agplayer.com/releases/v1.2.4/AgPlayer-1.2.4-macOS-arm64.dmg"
+      "name": "AgPlayer-1.2.5-macOS-arm64.dmg",
+      "bundledModels": true,
+      "sourceCommit": "76c59d284fc618e8d367891d1d837cfa546ec467",
+      "size": 94397821,
+      "sha256": "6f3f25655a06789459056614e331054352c1ea6e3e900de14eeab6ca31cb0637",
+      "githubUrl": "https://github.com/gddjag/AgPlayer/releases/download/v1.2.5/AgPlayer-1.2.5-macOS-arm64.dmg",
+      "r2Url": "https://download.agplayer.com/releases/v1.2.5/AgPlayer-1.2.5-macOS-arm64.dmg"
     },
     {
       "id": "macos-x86_64",
       "architectures": [
         "x86_64"
       ],
-      "bundledModels": false,
-      "name": "AgPlayer-1.2.4-macOS-x86_64.dmg",
-      "sourceCommit": "bf6624976ee05e08695f297dd4eb8f6950c3a93c",
-      "size": 75368046,
-      "sha256": "b95f8c10e23cf3a3accfe38bcc8ead10f7964d60ec6f1330f948a4aa361dd9e3",
-      "githubUrl": "https://github.com/gddjag/AgPlayer/releases/download/v1.2.4/AgPlayer-1.2.4-macOS-x86_64.dmg",
-      "r2Url": "https://download.agplayer.com/releases/v1.2.4/AgPlayer-1.2.4-macOS-x86_64.dmg"
+      "name": "AgPlayer-1.2.5-macOS-x86_64.dmg",
+      "bundledModels": true,
+      "sourceCommit": "76c59d284fc618e8d367891d1d837cfa546ec467",
+      "size": 103018843,
+      "sha256": "96df9bede278c39ee7c6ec13df068860d3bce0910bff0a6c4a8fb3337de07dd4",
+      "githubUrl": "https://github.com/gddjag/AgPlayer/releases/download/v1.2.5/AgPlayer-1.2.5-macOS-x86_64.dmg",
+      "r2Url": "https://download.agplayer.com/releases/v1.2.5/AgPlayer-1.2.5-macOS-x86_64.dmg"
     },
     {
       "id": "macos-models",
@@ -55,13 +55,13 @@
         "arm64",
         "x86_64"
       ],
+      "name": "AgPlayer-1.2.5-macOS-universal.dmg",
       "bundledModels": true,
-      "name": "AgPlayer-1.2.4-macOS-universal（内置伴奏分离模型版本）.dmg",
-      "sourceCommit": "bf6624976ee05e08695f297dd4eb8f6950c3a93c",
-      "size": 165588088,
-      "sha256": "828237bd8e90e3838ad486814a32e4ed6e1e220734d37cf5e995c2062311ed75",
-      "githubUrl": "https://github.com/gddjag/AgPlayer/releases/download/v1.2.4/AgPlayer-1.2.4-macOS-universal-bundled-models.dmg",
-      "r2Url": "https://download.agplayer.com/releases/v1.2.4/AgPlayer-1.2.4-macOS-universal%EF%BC%88%E5%86%85%E7%BD%AE%E4%BC%B4%E5%A5%8F%E5%88%86%E7%A6%BB%E6%A8%A1%E5%9E%8B%E7%89%88%E6%9C%AC%EF%BC%89.dmg"
+      "sourceCommit": "76c59d284fc618e8d367891d1d837cfa546ec467",
+      "size": 165651852,
+      "sha256": "130be75865b74946c39065f47046da4074be883f252f657b71592454160c4448",
+      "githubUrl": "https://github.com/gddjag/AgPlayer/releases/download/v1.2.5/AgPlayer-1.2.5-macOS-universal.dmg",
+      "r2Url": "https://download.agplayer.com/releases/v1.2.5/AgPlayer-1.2.5-macOS-universal.dmg"
     }
   ]
 };
@@ -69,32 +69,32 @@
   const requestTimeoutMs = 10000;
   const stableVersion = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
   const publishedWindowsRelease = Object.freeze({
-  "version": "1.2.4",
-  "size": 98128464,
-  "githubUrl": "https://github.com/gddjag/AgPlayer/releases/download/v1.2.4/AgPlayer-Setup-1.2.4-x64.exe",
-  "r2Url": "https://download.agplayer.com/releases/v1.2.4/AgPlayer-Setup-1.2.4-x64.exe",
-  "sha256": "4743F43B4BACD0C0EE659F26A7094C11AEC980C75C52390DEFD0E22443184272"
+  "version": "1.2.5",
+  "size": 108041630,
+  "githubUrl": "https://github.com/gddjag/AgPlayer/releases/download/v1.2.5/AgPlayer-Setup-1.2.5-x64.exe",
+  "r2Url": "https://download.agplayer.com/releases/v1.2.5/AgPlayer-Setup-1.2.5-x64.exe",
+  "sha256": "1F05FBB91C06EE5F6AB8C3734E6A242A78D8F1A5136F8800C7E1F8DE39EC5014"
 });
   const publishedWindowsArmRelease = Object.freeze({
-  "version": "1.2.4",
-  "size": 75831790,
-  "githubUrl": "https://github.com/gddjag/AgPlayer/releases/download/v1.2.4/AgPlayer-Setup-1.2.4-arm64.exe",
-  "r2Url": "https://download.agplayer.com/releases/v1.2.4/AgPlayer-Setup-1.2.4-arm64.exe",
-  "sha256": "6758B4A40D220D57CF68E413D8C67C00312F6BB9DD405D5FE90EEEA809260F39"
+  "version": "1.2.5",
+  "size": 89223908,
+  "githubUrl": "https://github.com/gddjag/AgPlayer/releases/download/v1.2.5/AgPlayer-Setup-1.2.5-arm64.exe",
+  "r2Url": "https://download.agplayer.com/releases/v1.2.5/AgPlayer-Setup-1.2.5-arm64.exe",
+  "sha256": "C4B4D5051D5E2491CD8E23D98CDC624FE71C0CF436C729F18153F8F1EF03600A"
 });
   const publishedMacRelease = Object.freeze({
-  "version": "1.2.4",
-  "size": 137928902,
-  "githubUrl": "https://github.com/gddjag/AgPlayer/releases/download/v1.2.4/AgPlayer-1.2.4-macOS-universal.dmg",
-  "r2Url": "https://download.agplayer.com/releases/v1.2.4/AgPlayer-1.2.4-macOS-universal.dmg",
-  "sha256": "E4F7A84739505C01DA72C995B8A63AC7A1636D04D8C856CBDC8CFFD50E6C7F9F"
+  "version": "1.2.5",
+  "size": 165651852,
+  "githubUrl": "https://github.com/gddjag/AgPlayer/releases/download/v1.2.5/AgPlayer-1.2.5-macOS-universal.dmg",
+  "r2Url": "https://download.agplayer.com/releases/v1.2.5/AgPlayer-1.2.5-macOS-universal.dmg",
+  "sha256": "130BE75865B74946C39065F47046DA4074BE883F252F657B71592454160C4448"
 });
   const publishedAndroidRelease = Object.freeze({
-  "version": "1.2.4",
-  "size": 237109271,
-  "githubUrl": "https://github.com/gddjag/AgPlayer/releases/download/v1.2.4/AgPlayer-1.2.4-arm64-release.apk",
-  "r2Url": "https://download.agplayer.com/releases/v1.2.4/AgPlayer-1.2.4-arm64-release.apk",
-  "sha256": "73C6FC3D0799BF9035FFE64438056F29159B2E2128AC76F166FE0A0797F4A0F7"
+  "version": "1.2.5",
+  "size": 237109267,
+  "githubUrl": "https://github.com/gddjag/AgPlayer/releases/download/v1.2.5/AgPlayer-1.2.5-arm64-release.apk",
+  "r2Url": "https://download.agplayer.com/releases/v1.2.5/AgPlayer-1.2.5-arm64-release.apk",
+  "sha256": "CC377ACC8BF58757899607BFFCC20E83C751D4215AAF8179D102F974B505334F"
 });
 
   function selectRelease(manifest, platform = 'windows', architecture = 'x64') {
@@ -141,7 +141,14 @@
       || manifest.version !== publishedWindowsRelease.version || manifest.tag !== `v${manifest.version}`
       || !Array.isArray(manifest.files) || manifest.files.length !== 4) return null;
     const version = manifest.version;
-    const specs = {
+    const [major, minor, patch] = version.split('.').map(BigInt);
+    const unified = major > 1n || (major === 1n && (minor > 2n || (minor === 2n && patch > 4n)));
+    const specs = unified ? {
+      'windows-models': [`AgPlayer-Setup-${version}-x64-arm64.exe`, ['x64', 'arm64'], true],
+      'macos-arm64': [`AgPlayer-${version}-macOS-arm64.dmg`, ['arm64'], true],
+      'macos-x86_64': [`AgPlayer-${version}-macOS-x86_64.dmg`, ['x86_64'], true],
+      'macos-models': [`AgPlayer-${version}-macOS-universal.dmg`, ['arm64', 'x86_64'], true]
+    } : {
       'windows-models': [`AgPlayer-Setup-${version}-x64-arm64（内置伴奏分离模型版本）.exe`, ['x64', 'arm64'], true, `AgPlayer-Setup-${version}-x64-arm64-bundled-models.exe`],
       'macos-arm64': [`AgPlayer-${version}-macOS-arm64.dmg`, ['arm64'], false],
       'macos-x86_64': [`AgPlayer-${version}-macOS-x86_64.dmg`, ['x86_64'], false],
@@ -154,6 +161,8 @@
         || !Array.isArray(file.architectures) || JSON.stringify(file.architectures) !== JSON.stringify(spec[1])
         || !Number.isSafeInteger(file.size) || file.size <= 0 || !/^[a-f0-9]{64}$/.test(file.sha256)
         || !/^[a-f0-9]{40}$/.test(file.sourceCommit)) return null;
+      if (unified && file.id === 'macos-models' &&
+          (file.sha256.toUpperCase() !== publishedMacRelease.sha256.toUpperCase() || file.size !== publishedMacRelease.size)) return null;
       const encoded = encodeURIComponent(file.name);
       const githubEncoded = encodeURIComponent(spec[3] || file.name);
       if (file.revision !== undefined && (typeof file.revision !== 'string'

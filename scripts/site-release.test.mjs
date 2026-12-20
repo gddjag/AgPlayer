@@ -23,7 +23,7 @@ test('same-origin published manifest matches all four exact fallback installers'
   const build = await readFile(new URL('scripts/build-site.mjs', root), 'utf8');
   assert.match(source, /const manifestUrl = '\/updates\/latest\.json'/);
   assert.match(build, /'updates'/);
-  assert.equal(manifest.version, '1.2.4');
+  assert.equal(manifest.version, '1.2.5');
   const html = await readFile(new URL('download.html', root), 'utf8');
   const scriptRevision = createHash('sha256').update(source).digest('hex').slice(0, 12);
   assert.ok(html.includes(`assets/js/downloads.js?v=${manifest.version}-${scriptRevision}`));
@@ -76,11 +76,32 @@ test('published desktop variants have an exact embedded fallback and Apple chip 
   const html = await readFile(new URL('download.html', root), 'utf8');
   assert.ok(html.includes(`href="${arm.r2Url}"`));
   assert.ok(html.includes(arm.sha256.toUpperCase()));
-  assert.equal(variants.files.filter(f => f.bundledModels).length, 2);
+  const unified = variants.files.every(f => f.bundledModels);
+  assert.equal(variants.files.filter(f => f.bundledModels).length, unified ? 4 : 2);
   for (const f of variants.files) {
     assert.match(f.sourceCommit, /^[a-f0-9]{40}$/);
     assert.ok(f.size > 50_000_000);
-    if (f.bundledModels) assert.ok(f.name.includes('（内置伴奏分离模型版本）'));
+    assert.equal(f.name.includes('（内置伴奏分离模型版本）'), !unified && f.bundledModels);
     assert.equal(decodeURIComponent(new URL(f.r2Url).pathname.split('/').at(-1)), f.name);
+  }
+});
+
+test('offline desktop downloads use architecture labels in both languages and in static HTML', async () => {
+  const { desktopCopy } = await import('./desktop-copy.mjs');
+  const render = async path => desktopCopy(await readFile(new URL(path, root), 'utf8'), '1.2.5');
+  const html = await render('download.html');
+  const context = { window: {} };
+  runInNewContext(await render('assets/js/translations.js'), context);
+  runInNewContext(await render('assets/js/interior-copy.js'), context);
+  assert.doesNotMatch(html, /纯净版|内置模型版本|首次配置推理环境需联网/);
+  assert.match(html, /translations\.js\?v=1\.2\.5"/);
+  for (const lang of ['zh','en']) {
+    const { downloadPage, interior } = context.window.AG_COPY[lang];
+    for (const platform of [downloadPage.windows, downloadPage.macos]) {
+      assert.match(platform.modelsNote, /MDX KARA/);
+      assert.match(platform.runtimeNote, /按需下载|as needed/);
+      assert.doesNotMatch(JSON.stringify(platform), /纯净版|内置模型版本|Standard|Models included/);
+    }
+    assert.match(interior.faqModelsA, /离线|offline/);
   }
 });

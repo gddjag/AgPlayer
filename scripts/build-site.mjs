@@ -1,3 +1,4 @@
+import { desktopCopy } from './desktop-copy.mjs';
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
@@ -44,5 +45,17 @@ await mkdir(output);
 for (const entry of ['listen.html', 'download.html', 'about.html', 'support.html', 'assets', 'privacy', 'updates', 'immersive-stage.html', 'CNAME', 'docs/releases', '404.html', 'robots.txt', 'sitemap.xml', 'llms.txt', 'indexnow-key.txt', '_redirects', 'baidu_verify_codeva-WXajBvTPGJ.html']) {
   await cp(join(root, entry), join(output, entry), { recursive: true });
 }
+for (const screenshot of ['伴奏分离', '格式转换', '元数据编辑', '文件名处理', '无损鉴别']) {
+  const entry = `UI/${screenshot}.png`;
+  await cp(join(root, entry), join(output, entry));
+}
 await writeFile(join(output, 'index.html'), page);
+// Keep the labels for previous releases until the published installers all include KARA.
+const variants = JSON.parse(await read('updates/desktop-variants.json'));
+if (variants.files.length === 4 && variants.files.every(file => file.bundledModels === true)) {
+  for (const name of ['index.html', 'download.html', 'assets/js/translations.js', 'assets/js/interior-copy.js']) {
+    const path = join(output, name);
+    await writeFile(path, desktopCopy(await readFile(path, 'utf8'), variants.version));
+  }
+}
 console.log('Static site ready in public/.');
