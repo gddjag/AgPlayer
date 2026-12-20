@@ -74,12 +74,7 @@ export function selectAssets(release, assets, tag) {
   }
   // Optional desktop downloads have their own verified manifest. Keep the app
   // update feed restricted to the existing four canonical installers.
-  const version = tag.slice(1);
-  const variants = new Set([
-    `AgPlayer-Setup-${version}-x64-arm64-bundled-models.exe`,
-    `AgPlayer-${version}-macOS-arm64.dmg`, `AgPlayer-${version}-macOS-x86_64.dmg`,
-    `AgPlayer-${version}-macOS-universal-bundled-models.dmg`
-  ]);
+  const variants = new Set(desktopVariants(tag).filter(file => !file.canonical).map(file => file.mirror));
   const selected = assets.filter(asset => /\.(?:exe|dmg|apk)$/i.test(asset.name) && !variants.has(asset.name));
   if (!selected.length) throw new Error('No installer assets: upload the installers, then rerun with the release tag');
   const names = new Set();
@@ -135,8 +130,17 @@ export async function githubRequest(url, binary = false, fetcher = fetch) {
   throw new Error('Too many GitHub asset redirects');
 }
 
-function desktopVariants(tag) {
+export function desktopVariants(tag) {
   const version = tag.slice(1);
+  // The universal DMG now serves both automatic updates and manual downloads.
+  if (compareVersions(version, '1.2.4') > 0) {
+    return [
+      { id: 'windows-models', architectures: ['x64', 'arm64'], name: `AgPlayer-Setup-${version}-x64-arm64.exe` },
+      { id: 'macos-arm64', architectures: ['arm64'], name: `AgPlayer-${version}-macOS-arm64.dmg` },
+      { id: 'macos-x86_64', architectures: ['x86_64'], name: `AgPlayer-${version}-macOS-x86_64.dmg` },
+      { id: 'macos-models', architectures: ['arm64', 'x86_64'], name: `AgPlayer-${version}-macOS-universal.dmg`, canonical: true }
+    ].map(entry => ({ ...entry, bundledModels: true, mirror: entry.name }));
+  }
   const models = '（内置伴奏分离模型版本）';
   return [
     { id: 'windows-models', architectures: ['x64', 'arm64'], bundledModels: true,
@@ -166,13 +170,13 @@ async function snapshot(tag) {
   if (compareVersions(tag.slice(1), '1.1.8') >= 0) {
     sourceCommit = release.body?.match(/构建来源：`([a-f0-9]{40})`/)?.[1];
     if (!sourceCommit) throw new Error('Desktop variants require a source commit in the release notes');
-    for (const {mirror} of desktopVariants(tag)) {
+    for (const {mirror, canonical} of desktopVariants(tag)) {
       const asset = assets.find(item => item.name === mirror);
       if (!asset || asset.state !== 'uploaded' || !Number.isSafeInteger(asset.id) || asset.id <= 0
           || !Number.isSafeInteger(asset.size) || asset.size <= 0 || !/^sha256:[a-f0-9]{64}$/.test(asset.digest)) {
         throw new Error(`Missing verified desktop variant: ${mirror}`);
       }
-      variants.push(assetMeta(asset));
+      if (!canonical) variants.push(assetMeta(asset));
     }
   }
   return {
@@ -263,17 +267,23 @@ export async function upload(tag, directory, run = execFileSync) {
   }
   let variantsPath;
   if (compareVersions(tag.slice(1), '1.1.8') >= 0) {
-    if (!/^[a-f0-9]{40}$/.test(manifest.sourceCommit) || manifest.variants?.length !== 4) {
+    const variants = desktopVariants(tag);
+    if (!/^[a-f0-9]{40}$/.test(manifest.sourceCommit) || manifest.variants?.length !== variants.filter(file => !file.canonical).length) {
       throw new Error('Invalid variant metadata');
     }
     const files = [];
-    for (const {mirror, ...entry} of desktopVariants(tag)) {
-      const asset = manifest.variants.find(file => file.name === mirror);
+    for (const {mirror, canonical, ...entry} of variants) {
+      const asset = (canonical ? manifest.files : manifest.variants).find(file => file.name === mirror);
       const path = join(directory, mirror);
       if (!asset || !Number.isSafeInteger(asset.size) || asset.size <= 0
           || (await stat(path)).size !== asset.size || await sha256(path) !== asset.sha256) {
         throw new Error(`Variant checksum mismatch: ${mirror}`);
       }
+      files.push({ ...entry, sourceCommit: manifest.sourceCommit, size: asset.size, sha256: asset.sha256,
+        githubUrl: `${githubBase}/releases/download/${tag}/${mirror}`,
+        r2Url: `${publicBase}/releases/${tag}/${encodeURIComponent(entry.name)}` });
+      // The canonical Universal installer already passed R2 readback above.
+      if (canonical) continue;
       const key = `releases/${tag}/${entry.name}`;
       const head = await existingR2Object(key);
       if (head && (head.ContentLength !== asset.size || head.Metadata?.sha256 !== asset.sha256)) {
@@ -286,9 +296,6 @@ export async function upload(tag, directory, run = execFileSync) {
       if ((await stat(readback)).size !== asset.size || await sha256(readback) !== asset.sha256) {
         throw new Error(`Variant R2 readback mismatch: ${entry.name}`);
       }
-      files.push({ ...entry, sourceCommit: manifest.sourceCommit, size: asset.size, sha256: asset.sha256,
-        githubUrl: `${githubBase}/releases/download/${tag}/${mirror}`,
-        r2Url: `${publicBase}/releases/${tag}/${encodeURIComponent(entry.name)}` });
     }
     variantsPath = join(directory, 'desktop-variants.json');
     await writeFile(variantsPath, JSON.stringify({schemaVersion: 1, kind: 'desktop-download-variants',

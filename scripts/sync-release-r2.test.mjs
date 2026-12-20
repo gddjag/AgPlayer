@@ -504,6 +504,17 @@ test('ordinary same-version sync retains verified desktop revisions from current
   });
 });
 
+test('desktop downloads share one universal DMG and ship KARA under architecture-only names', () => {
+  const tag = 'v1.2.5';
+  const choices = releaseSync.desktopVariants(tag);
+  assert.equal(choices.filter(item => item.canonical).length, 1);
+  assert.ok(choices.every(item => item.bundledModels && item.name === item.mirror && !item.name.includes('bundled')));
+  const base = ['AgPlayer-Setup-1.2.5-x64.exe', 'AgPlayer-Setup-1.2.5-arm64.exe', 'AgPlayer-1.2.5-arm64-release.apk'];
+  const assets = [...base, ...choices.map(item => item.name)].map((name, i) => ({ name, id:i+1, state:'uploaded', size:42 }));
+  assert.deepEqual(selectAssets({tag_name:tag,published_at:'now'},assets,tag).map(item=>item.name).sort(),
+    [...base, 'AgPlayer-1.2.5-macOS-universal.dmg'].sort());
+});
+
 test('canonical app updates exclude exact optional desktop variants while retaining four base installers', () => {
   const version = '1.1.2', tag = `v${version}`;
   const names = [`AgPlayer-Setup-${version}-x64.exe`, `AgPlayer-Setup-${version}-arm64.exe`,
